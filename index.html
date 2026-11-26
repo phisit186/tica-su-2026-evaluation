@@ -783,7 +783,7 @@
 
       <div class="form-body">
 
-        <!-- SECTION 1: ANONYMOUS FIELD ONLY (NO NAME, NO COUNTRY, NO ORGANIZATION) -->
+        <!-- SECTION 1: ANONYMOUS FIELD ONLY (INCLUDES INDUSTRY) -->
         <section class="sec-block">
           <div class="sec-head">
             <div class="sec-head-left">
@@ -805,6 +805,7 @@
                 <label class="chk-chip"><input type="checkbox" data-bchk="fld_live" value="Livestock" /> Livestock</label>
                 <label class="chk-chip"><input type="checkbox" data-bchk="fld_fish" value="Fisheries" /> Fisheries</label>
                 <label class="chk-chip"><input type="checkbox" data-bchk="fld_agri" value="Agribusiness / Policy" /> Agribusiness / Policy</label>
+                <label class="chk-chip"><input type="checkbox" data-bchk="fld_ind" value="Industry" /> Industry</label>
               </div>
             </div>
           </div>
@@ -937,7 +938,7 @@
         <!-- Bottom Word Export Bar -->
         <div class="bottom-export-bar">
           <div style="font-size:13.5px; color:var(--su-green);">
-            <strong>Finished filling out the form?</strong> Click the button to download your completed evaluation as a Word file (.doc) and submit it to the staff.
+            <strong>Finished filling out the form?</strong> Click the button to download your completed evaluation as a Word file (.doc) and upload it to the Google Drive folder.
           </div>
           <button type="button" class="u-btn u-btn-word-primary" onclick="exportCurrentWord()">
             <span>📄</span> Export Word (.doc)
@@ -1135,7 +1136,7 @@
 
 <script>
   (function () {
-    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v3';
+    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v4';
     var MAX_TOP3 = 3;
     var currentMode = 'partA';
     var totalLikert = 0;
@@ -1557,7 +1558,7 @@
       document.getElementById('saveIndicatorText').textContent = 'Cleared';
     };
 
-    // Word Export Engine (.doc) — 100% Anonymous Part A
+    // Word Export Engine (.doc) — 100% Anonymous Part A with Industry option
     function buildPartAWord() {
       function bm(k) { return state.bchks[k] ? '&#9745;' : '&#9744;'; }
 
@@ -1565,7 +1566,8 @@
         bm('fld_crop') + ' Crops &nbsp;&nbsp; ' +
         bm('fld_live') + ' Livestock &nbsp;&nbsp; ' +
         bm('fld_fish') + ' Fisheries &nbsp;&nbsp; ' +
-        bm('fld_agri') + ' Agribusiness / Policy';
+        bm('fld_agri') + ' Agribusiness / Policy &nbsp;&nbsp; ' +
+        bm('fld_ind') + ' Industry';
 
       var lRows = '';
       var qn = 0;
