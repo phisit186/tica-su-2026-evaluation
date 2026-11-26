@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Evaluation &amp; Satisfaction Form | AITC 2026 — TICA x Silpakorn University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --tica-navy: #142d4c;
+      --tica-navy-mid: #1e3d63;
+      --su-green: #14532d;
+      --su-green-mid: #166534;
+      --su-green-light: #f0fdf4;
+      --sep-gold: #b45309;
+      --sep-amber: #f59e0b;
+      --sep-amber-soft: #fffbeb;
+      --ink-main: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --border-soft: #cbd5e1;
+      --border-strong: #94a3b8;
+      --bg-page: #edf2f7;
+      --bg-card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.52;
+      font-size: 14.5px;
+    }
+
+    #tica-eval-app {
+      max-width: 1060px;
+      margin: 20px auto 56px auto;
+      padding: 0 14px;
+    }
+
+    .sheet-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Top Utility Bar (Exact Module 1-2 Style) */
+    .utility-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--sep-amber);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .utility-left,
+    .utility-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .u-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .u-btn-tab {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #475569;
+    }
+    .u-btn-tab:hover { background: #334155; }
+    .u-btn-tab.active {
+      background: #fde68a;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    .u-btn-clear {
+      background: transparent;
+      color: #cbd5e1;
+      border-color: #475569;
+    }
+    .u-btn-clear:hover {
+      background: #7f1d1d;
+      color: #fecaca;
+      border-color: #ef4444;
+    }
+
+    .u-btn-word {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+    .u-btn-word:hover { background: #1e40af; }
+
+    .u-btn-print {
+      background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
+      color: #ffffff;
+      border-color: #22c55e;
+      padding: 8px 15px;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.35);
+    }
+    .u-btn-print:hover {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Official Header Banner (Exact Module 1-2 Style) */
+    .header-banner {
+      background: linear-gradient(135deg, var(--tica-navy) 0%, #0f2942 58%, var(--su-green) 100%);
+      color: #ffffff;
+      padding: 26px 30px 22px 30px;
+      border-bottom: 4px solid var(--sep-amber);
+    }
+
+    .header-banner.staff-banner {
+      background: linear-gradient(135deg, #0b3b2c 0%, #14532d 62%, var(--tica-navy) 100%);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .header-badge {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid #fbbf24;
+      color: #fef08a;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .module-main-title {
+      font-family: 'Merriweather', 'Sarabun', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .activity-subtitle {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fde68a;
+      margin: 0 0 14px 0;
+    }
+
+    .session-meta-box {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #f8fafc;
+    }
+
+    .session-meta-box strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* 4-Step Flow Ribbon */
+    .flow-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .flow-step {
+      padding: 11px 14px;
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .flow-step:last-child { border-right: none; }
+
+    .flow-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--tica-navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-step:nth-child(2) .flow-badge { background: var(--tica-navy-mid); }
+    .flow-step:nth-child(3) .flow-badge { background: var(--sep-gold); }
+    .flow-step:nth-child(4) .flow-badge { background: var(--su-green); }
+
+    .flow-text strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-main);
+    }
+    .flow-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 820px) {
+      .flow-ribbon { grid-template-columns: repeat(2, 1fr); }
+      .flow-step { border-bottom: 1px solid var(--border-soft); }
+    }
+    @media (max-width: 520px) {
+      .flow-ribbon { grid-template-columns: 1fr; }
+      .flow-step { border-right: none; }
+    }
+
+    /* Main Form Body */
+    .form-body {
+      padding: 24px 28px 34px 28px;
+    }
+
+    @media (max-width: 640px) {
+      .header-banner,
+      .form-body { padding: 18px 14px; }
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .sec-block {
+      margin-bottom: 24px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .sec-head {
+      background: #f1f5f9;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-pill {
+      background: var(--tica-navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .sec-pill.pill-gold { background: var(--sep-gold); }
+    .sec-pill.pill-green { background: var(--su-green); }
+
+    .sec-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .sec-tag {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .sec-inner { padding: 18px; }
+
+    .tip-callout {
+      background: var(--sep-amber-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--sep-amber);
+      border-radius: 6px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    /* Grids & Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .f-group { margin-bottom: 15px; }
+    .f-group:last-child { margin-bottom: 0; }
+
+    .f-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 5px;
+    }
+
+    .f-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink-main);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--tica-navy);
+      box-shadow: 0 0 0 3px rgba(20, 45, 76, 0.12);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+
+    /* Checkboxes inline */
+    .chk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      background: #fcfcfd;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chk-chip:hover {
+      border-color: var(--tica-navy-mid);
+      background: #f1f5f9;
+    }
+    .chk-chip.checked {
+      background: var(--su-green-light);
+      border-color: var(--su-green-mid);
+      color: var(--su-green);
+      font-weight: 600;
+    }
+    .chk-chip input {
+      accent-color: var(--su-green-mid);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Evaluation Matrix Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .eval-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .eval-table th,
+    .eval-table td {
+      border: 1px solid var(--border-soft);
+      padding: 8px 10px;
+      vertical-align: middle;
+    }
+
+    .eval-table th {
+      background: #f1f5f9;
+      color: var(--tica-navy);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .eval-table tr.cat-row td {
+      background: var(--su-green-light);
+      color: var(--su-green);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 11px;
+    }
+
+    .eval-table tbody tr:not(.cat-row):nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Rating Buttons */
+    .rate-wrap {
+      display: inline-flex;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .rate-btn {
+      width: 30px;
+      height: 28px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      padding: 0;
+    }
+    .rate-btn:hover {
+      background: #e2e8f0;
+      border-color: var(--tica-navy);
+    }
+    .rate-btn.active {
+      background: var(--tica-navy);
+      color: #ffffff;
+      border-color: var(--tica-navy);
+      box-shadow: 0 2px 5px rgba(20, 45, 76, 0.25);
+    }
+
+    .util-btn {
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .util-btn:hover { background: #e2e8f0; }
+    .util-btn.active {
+      background: var(--su-green-mid);
+      color: #ffffff;
+      border-color: var(--su-green-mid);
+    }
+
+    /* Completion Progress Meter (Matches Module 1-2) */
+    .readiness-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .r-meter-track {
+      height: 8px;
+      width: 190px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .r-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b 0%, #16a34a 100%);
+      transition: width 0.2s ease;
+    }
+
+    /* Print Mirrors */
+    .print-mirror {
+      display: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #000000;
+      padding: 7px 9px;
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: #ffffff;
+      min-height: 44px;
+    }
+
+    .print-rate-txt {
+      display: none;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #000000;
+    }
+
+    /* Sign-Off Grid */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border-soft);
+    }
+
+    .sign-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 12px 14px;
+      background: #fcfcfd;
+      text-align: center;
+    }
+
+    .sign-line {
+      border-bottom: 1px solid #475569;
+      height: 36px;
+      margin: 0 18px 6px 18px;
+    }
+
+    .sign-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 680px) {
+      .sign-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Reset Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* A4 Print-to-PDF Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 11mm 13mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+      }
+
+      #tica-eval-app {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .utility-bar,
+      .flow-ribbon,
+      .readiness-bar-wrap,
+      .modal-backdrop,
+      .f-sub {
+        display: none !important;
+      }
+
+      .sheet-container {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .header-banner {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 0 10px 0 !important;
+        border-bottom: 2px solid #000000 !important;
+        margin-bottom: 12px !important;
+      }
+
+      .header-top-row {
+        color: #1e293b !important;
+        border-bottom: 1px solid #64748b !important;
+        padding-bottom: 4px !important;
+        margin-bottom: 7px !important;
+      }
+
+      .header-badge {
+        background: #f1f5f9 !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+
+      .module-main-title {
+        color: #000000 !important;
+        font-size: 15px !important;
+        margin-bottom: 4px !important;
+      }
+
+      .activity-subtitle {
+        color: #142d4c !important;
+        font-size: 12.5px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .session-meta-box {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1px solid #64748b !important;
+        padding: 6px 10px !important;
+        font-size: 10.5px !important;
+      }
+      .session-meta-box strong { color: #000000 !important; }
+
+      .form-body { padding: 0 !important; }
+
+      .sec-block {
+        margin-bottom: 12px !important;
+        border: 1px solid #475569 !important;
+        border-radius: 4px !important;
+      }
+
+      .sec-head {
+        background: #e2e8f0 !important;
+        padding: 6px 10px !important;
+        border-bottom: 1px solid #475569 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sec-inner { padding: 9px 10px !important; }
+
+      .tip-callout {
+        padding: 7px 10px !important;
+        font-size: 10.5px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .eval-table th,
+      .eval-table td {
+        padding: 4px 6px !important;
+        font-size: 10.5px !important;
+      }
+
+      .eval-table tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .rate-wrap,
+      .util-wrap {
+        display: none !important;
+      }
+
+      .print-rate-txt {
+        display: inline !important;
+      }
+
+      textarea,
+      select {
+        display: none !important;
+      }
+
+      input[type="text"] {
+        border: 1px solid #64748b !important;
+        padding: 4px 6px !important;
+        font-size: 11px !important;
+      }
+
+      .print-mirror {
+        display: block !important;
+      }
+
+      .sign-grid {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="tica-eval-app">
+  <div class="sheet-container">
+
+    <!-- Top Sticky Utility Bar (Module 1-2 Signature Style) -->
+    <div class="utility-bar">
+      <div class="utility-left">
+        <button type="button" class="u-btn u-btn-tab active" id="btnViewA" onclick="switchMode('partA')">
+          <span>📋</span> Participant Evaluation (Part A)
+        </button>
+        <button type="button" class="u-btn u-btn-tab" id="btnViewB" onclick="switchMode('partB')">
+          <span>🗂️</span> Organizer Reflection (Part B — Staff)
+        </button>
+        <span class="status-pill" title="Your entries are automatically saved in this browser">
+          <span class="status-dot"></span>
+          <span id="saveIndicatorText">Auto-saved</span>
+        </span>
+      </div>
+
+      <div class="utility-right">
+        <button type="button" class="u-btn u-btn-clear" onclick="openResetModal()">
+          Clear Form
+        </button>
+        <button type="button" class="u-btn u-btn-word" onclick="exportCurrentWord()">
+          <span>📄</span> Export Word (.doc)
+        </button>
+        <button type="button" class="u-btn u-btn-print" onclick="printCurrentView()">
+          <span>🖨️</span> Print / Save as A4 PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 1: PART A — PARTICIPANT COURSE EVALUATION FORM (DEFAULT)
+         ====================================================================== -->
+    <div id="panelPartA" class="view-panel active">
+      <header class="header-banner">
+        <div class="header-top-row">
+          <span>TICA &times; Faculty of Animal Sciences and Agricultural Technology, Silpakorn University (9–29 Nov 2026)</span>
+          <span class="header-badge">COURSE EVALUATION FORM</span>
+        </div>
+
+        <h1 class="module-main-title">
+          AITC 2026: BCG Model and Food Security Based on Sufficiency Economy Philosophy (SEP): Small to Large Enterprise
+        </h1>
+
+        <div class="activity-subtitle">
+          Participant Course Evaluation &amp; Satisfaction Survey
+        </div>
+
+        <div class="session-meta-box">
+          <div><strong>Training Dates:</strong> 9–29 November 2026</div>
+          <div><strong>Host Institution:</strong> Faculty of Animal Sciences and Agricultural Technology, Silpakorn University, Phetchaburi Campus</div>
+          <div><strong>Confidentiality:</strong> Responses are confidential and analyzed in aggregate</div>
+        </div>
+      </header>
+
+      <!-- 4-Step Flow Ribbon -->
+      <div class="flow-ribbon">
+        <div class="flow-step">
+          <span class="flow-badge">1</span>
+          <div class="flow-text">
+            <strong>SECTION 1: PROFILE</strong>
+            <span>Country &amp; work field (optional)</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-badge">2</span>
+          <div class="flow-text">
+            <strong>SECTION 2: QUALITY</strong>
+            <span>Overall course &amp; logistics (1–5)</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-badge">3</span>
+          <div class="flow-text">
+            <strong>SECTION 3: SESSIONS</strong>
+            <span>Lectures, excursions &amp; Top 3</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-badge">4</span>
+          <div class="flow-text">
+            <strong>SECTION 4: COMMENTS</strong>
+            <span>Suggestions &amp; next steps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-body">
+
+        <!-- SECTION 1: PROFILE -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill">SECTION 1</span>
+              <h2 class="sec-title">Participant Background (Optional / Anonymous)</h2>
+            </div>
+            <span class="sec-tag">For Group Summary Only</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="tip-callout">
+              <strong>Note to Participants:</strong> Please share your honest assessment of this course. Your responses help Silpakorn University and TICA verify whether the programme met its objectives and improve future training courses.
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="f-group" style="margin-bottom:0;">
+                <label class="f-label" for="a_country">Country</label>
+                <input type="text" id="a_country" data-field="a_country" placeholder="Home Country (Optional)" />
+              </div>
+              <div class="f-group" style="margin-bottom:0;">
+                <label class="f-label" for="a_name">Participant Name (Optional)</label>
+                <input type="text" id="a_name" data-field="a_name" placeholder="Leave blank if you prefer to stay anonymous" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="f-group" style="margin-bottom:0;">
+                <label class="f-label">Organization Type</label>
+                <div class="chk-row">
+                  <label class="chk-chip"><input type="checkbox" data-bchk="org_gov" value="Ministry / Government" /> Ministry / Government</label>
+                  <label class="chk-chip"><input type="checkbox" data-bchk="org_uni" value="University / Research" /> University / Research</label>
+                  <label class="chk-chip"><input type="checkbox" data-bchk="org_ext" value="Extension Office" /> Extension Office</label>
+                  <label class="chk-chip"><input type="checkbox" data-bchk="org_oth" value="Other" /> Other</label>
+                </div>
+              </div>
+              <div class="f-group" style="margin-bottom:0;">
+                <label class="f-label">Primary Area of Work</label>
+                <div class="chk-row">
+                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_crop" value="Crops" /> Crops</label>
+                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_live" value="Livestock" /> Livestock</label>
+                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_fish" value="Fisheries" /> Fisheries</label>
+                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_agri" value="Agribusiness / Policy" /> Agribusiness / Policy</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: COURSE QUALITY & LOGISTICS -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill">SECTION 2</span>
+              <h2 class="sec-title">Course Quality, Learning &amp; Logistics (1–5 Rating Scale)</h2>
+            </div>
+            <span class="sec-tag">5 = Very High &nbsp;|&nbsp; 1 = Very Low</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="readiness-bar-wrap">
+              <div style="font-size:13px; font-weight:700; color:var(--ink-main);">
+                Section 2 Progress:
+                <span id="likertProgressLabel" style="color:var(--su-green); margin-left:6px;">0 / 16 Rated</span>
+                <span id="likertAvgLabel" style="color:var(--tica-navy); margin-left:12px;">Average: —</span>
+              </div>
+              <div class="r-meter-track">
+                <div class="r-meter-fill" id="likertMeterFill"></div>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="eval-table">
+                <thead>
+                  <tr>
+                    <th style="width:72%;">Evaluation Statement</th>
+                    <th style="width:28%; text-align:center;">Rating (5 = Highest &rarr; 1 = Lowest)</th>
+                  </tr>
+                </thead>
+                <tbody id="likertBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: SESSION-BY-SESSION UTILITY -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill pill-gold">SECTION 3</span>
+              <h2 class="sec-title">Session-by-Session Quality &amp; Usefulness Back Home</h2>
+            </div>
+            <span class="sec-tag">Quality (1–5) &bull; Utility (H/M/L) &bull; Top 3</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="tip-callout">
+              <strong>Instruction:</strong> For each lecture and field excursion, rate the <strong>Quality</strong> (1–5), select how useful it is for your home country (<strong>H</strong> = High, <strong>M</strong> = Medium, <strong>L</strong> = Low), and tick your <strong>Top 3</strong> most valuable activities overall.
+            </div>
+
+            <div class="table-scroll">
+              <table class="eval-table">
+                <thead>
+                  <tr>
+                    <th style="width:52%;">Training Activity (Module 1 &amp; Module 2)</th>
+                    <th style="width:22%; text-align:center;">Quality (1–5)</th>
+                    <th style="width:17%; text-align:center;">Usefulness</th>
+                    <th style="width:9%; text-align:center;">Top 3</th>
+                  </tr>
+                </thead>
+                <tbody id="sessionBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: COMMENTS & SUGGESTIONS (EXACT REVISED TEXT FROM EDIT.PPTX) -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill pill-green">SECTION 4</span>
+              <h2 class="sec-title">Comments &amp; Suggestions (Open-Ended)</h2>
+            </div>
+            <span class="sec-tag">Participant Feedback</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="f-group">
+              <label class="f-label" for="a_q1">
+                4.1 Which aspects of this course did you find most beneficial, and why?
+              </label>
+              <textarea id="a_q1" data-field="a_q1" placeholder="Please share the lectures, field excursions, or workshop activities that were most valuable to you..."></textarea>
+              <div class="print-mirror" data-mirror="a_q1"></div>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label" for="a_q2">
+                4.2 Which course topics, field visits, or organizational arrangements would benefit from revision or improvement in future training programmes?
+              </label>
+              <textarea id="a_q2" data-field="a_q2" placeholder="Please suggest any topics, field visits, schedule pacing, or logistics that could be improved..."></textarea>
+              <div class="print-mirror" data-mirror="a_q2"></div>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label" for="a_q3">
+                4.3 What initial practical action do you intend to implement upon returning to your home country, and what potential challenges or barriers do you anticipate?
+              </label>
+              <textarea id="a_q3" data-field="a_q3" placeholder="Describe the first practical step you plan to apply back home and any resource, technical, or institutional challenges you expect..."></textarea>
+              <div class="print-mirror" data-mirror="a_q3"></div>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label" for="a_q4">
+                4.4 Any additional comments, suggestions, or recommendations for AITC-2026 staff to improve future training programmes?
+              </label>
+              <textarea id="a_q4" data-field="a_q4" placeholder="Share any additional feedback or messages for the AITC-2026 staff at Silpakorn University and TICA..."></textarea>
+              <div class="print-mirror" data-mirror="a_q4"></div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.form-body -->
+    </div><!-- /#panelPartA -->
+
+    <!-- ======================================================================
+         VIEW 2: PART B — COURSE ORGANIZER'S REFLECTION (STAFF / TICA REPORT)
+         ====================================================================== -->
+    <div id="panelPartB" class="view-panel">
+      <header class="header-banner staff-banner">
+        <div class="header-top-row">
+          <span>สำหรับคณะผู้จัดหลักสูตรเพื่อรายงานเสนอกรมความร่วมมือระหว่างประเทศ (TICA)</span>
+          <span class="header-badge">ORGANIZER'S REFLECTION (PART B)</span>
+        </div>
+
+        <h1 class="module-main-title">
+          บันทึกข้อสะท้อนผลจากมุมมองผู้จัดหลักสูตร (Course Organizer’s Reflection)
+        </h1>
+
+        <div class="activity-subtitle">
+          หลักสูตร BCG Model and Food Security Based on Sufficiency Economy Philosophy (SEP): Small to Large Enterprise
+        </div>
+
+        <div class="session-meta-box">
+          <div><strong>ระยะเวลาอบรม:</strong> 9–29 พฤศจิกายน 2569</div>
+          <div><strong>หน่วยงานจัดอบรม:</strong> คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</div>
+          <div><strong>วัตถุประสงค์:</strong> สรุปภาพรวมการดำเนินงาน ความบรรลุวัตถุประสงค์ และข้อเสนอแนะผู้เข้าอบรมเสนอ TICA</div>
+        </div>
+      </header>
+
+      <div class="form-body">
+
+        <!-- Organizer Section 1 -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill">ส่วนที่ 1</span>
+              <h2 class="sec-title">ภาพรวมการดำเนินงานตลอดหลักสูตร (มุมมองผู้จัด)</h2>
+            </div>
+            <span class="sec-tag">Course Delivery</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="f-group">
+              <label class="f-label" for="b_overview">1.1 ภาพรวมการจัดการเรียนการสอน การศึกษาดูงาน และกิจกรรมกลุ่ม (Module 1 และ Module 2)</label>
+              <textarea id="b_overview" data-field="b_overview" placeholder="บันทึกภาพรวมการดำเนินงาน ความต่อเนื่องจาก Module 1 (SEP) สู่ Module 2 (BCG วิสาหกิจ) และการมีส่วนร่วมของผู้เข้าอบรม..."></textarea>
+              <div class="print-mirror" data-mirror="b_overview"></div>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label" for="b_issues">1.2 ปัญหา อุปสรรค หรือข้อจำกัดหน้างานจริง และแนวทางแก้ไขของคณะทำงาน</label>
+              <textarea id="b_issues" data-field="b_issues" placeholder="เช่น ความหลากหลายของพื้นฐานผู้เรียน ข้อจำกัดด้านอินเทอร์เน็ตของบางประเทศ เวลาเดินทาง หรือการปรับตารางเฉพาะหน้า..."></textarea>
+              <div class="print-mirror" data-mirror="b_issues"></div>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label" for="b_highlights">1.3 จุดเด่นของหลักสูตรหรือพื้นที่ดูงานที่ผู้เข้าอบรมให้ความสนใจและนำไปต่อยอดจริงมากที่สุด</label>
+              <textarea id="b_highlights" data-field="b_highlights" placeholder="ระบุหัวข้อบรรยายหรือแหล่งดูงานที่เห็นผลชัดและถูกหยิบไปเขียนในข้อเสนอโครงการมากที่สุด..."></textarea>
+              <div class="print-mirror" data-mirror="b_highlights"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Organizer Section 2 -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill pill-green">ส่วนที่ 2</span>
+              <h2 class="sec-title">การประเมินความบรรลุวัตถุประสงค์ของหลักสูตร</h2>
+            </div>
+            <span class="sec-tag">Objective Achievement</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="table-scroll">
+              <table class="eval-table">
+                <thead>
+                  <tr>
+                    <th style="width:32%;">วัตถุประสงค์หลักของหลักสูตร</th>
+                    <th style="width:20%;">ระดับความสำเร็จ</th>
+                    <th style="width:24%;">หลักฐาน / ผลลัพธ์จริง</th>
+                    <th style="width:24%;">ข้อสังเกตจากคณะผู้จัด</th>
+                  </tr>
+                </thead>
+                <tbody id="objectiveBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Organizer Section 3 -->
+        <section class="sec-block">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-pill pill-gold">ส่วนที่ 3</span>
+              <h2 class="sec-title">สรุปคอมเมนต์ ข้อเสนอแนะของผู้เข้าอบรม และแนวทางปรับปรุงรุ่นถัดไป</h2>
+            </div>
+            <span class="sec-tag">Participant Feedback Synthesis</span>
+          </div>
+
+          <div class="sec-inner">
+            <div class="table-scroll">
+              <table class="eval-table">
+                <thead>
+                  <tr>
+                    <th style="width:22%;">หมวดหมู่ประเด็น</th>
+                    <th style="width:40%;">สรุปคอมเมนต์และข้อเสนอแนะจากผู้เข้าร่วมอบรม</th>
+                    <th style="width:38%;">แนวทางปรับปรุงสำหรับรุ่นต่อไป (ข้อเสนอผู้จัด)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>3.1 เนื้อหาวิชาการและวิทยากร</strong></td>
+                    <td>
+                      <textarea id="b_fb_acad" data-field="b_fb_acad" placeholder="สรุปความเห็นผู้เข้าอบรมด้านเนื้อหาและวิทยากร..."></textarea>
+                      <div class="print-mirror" data-mirror="b_fb_acad"></div>
+                    </td>
+                    <td>
+                      <textarea id="b_imp_acad" data-field="b_imp_acad" placeholder="แนวทางปรับปรุงด้านเนื้อหาและวิทยากร..."></textarea>
+                      <div class="print-mirror" data-mirror="b_imp_acad"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>3.2 การศึกษาดูงานและภาคปฏิบัติ</strong></td>
+                    <td>
+                      <textarea id="b_fb_exc" data-field="b_fb_exc" placeholder="สรุปความเห็นผู้เข้าอบรมด้านแหล่งดูงานและ Workshop..."></textarea>
+                      <div class="print-mirror" data-mirror="b_fb_exc"></div>
+                    </td>
+                    <td>
+                      <textarea id="b_imp_exc" data-field="b_imp_exc" placeholder="แนวทางปรับปรุงด้านการดูงานและภาคปฏิบัติ..."></textarea>
+                      <div class="print-mirror" data-mirror="b_imp_exc"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>3.3 การนำไปใช้จริงในประเทศผู้เข้าอบรม</strong></td>
+                    <td>
+                      <textarea id="b_fb_app" data-field="b_fb_app" placeholder="สรุปความตั้งใจและข้อจำกัดที่ผู้เข้าอบรมสะท้อน..."></textarea>
+                      <div class="print-mirror" data-mirror="b_fb_app"></div>
+                    </td>
+                    <td>
+                      <textarea id="b_imp_app" data-field="b_imp_app" placeholder="แนวทางสนับสนุนหรือติดตามผลหลังจบการอบรม..."></textarea>
+                      <div class="print-mirror" data-mirror="b_imp_app"></div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>3.4 การบริหารจัดการ (สถานที่ อาหาร ที่พัก การเดินทาง)</strong></td>
+                    <td>
+                      <textarea id="b_fb_log" data-field="b_fb_log" placeholder="สรุปความเห็นเรื่องสถานที่ อาหารฮาลาล ที่พัก รถรับส่ง..."></textarea>
+                      <div class="print-mirror" data-mirror="b_fb_log"></div>
+                    </td>
+                    <td>
+                      <textarea id="b_imp_log" data-field="b_imp_log" placeholder="แนวทางปรับปรุงด้านการอำนวยความสะดวก..."></textarea>
+                      <div class="print-mirror" data-mirror="b_imp_log"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Sign-Off Block -->
+            <div class="sign-grid">
+              <div class="sign-card">
+                <div style="font-weight:700; font-size:13px; color:var(--tica-navy); margin-bottom:4px;">
+                  ผู้สรุปและจัดทำรายงาน (Course Coordinator)
+                </div>
+                <div class="sign-line"></div>
+                <div class="sign-meta">
+                  ( ........................................................................... )<br>
+                  คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร<br>
+                  วันที่ ............ / ............................ / 2569
+                </div>
+              </div>
+
+              <div class="sign-card">
+                <div style="font-weight:700; font-size:13px; color:var(--su-green); margin-bottom:4px;">
+                  ผู้รับรองรายงาน (Course Director)
+                </div>
+                <div class="sign-line"></div>
+                <div class="sign-meta">
+                  ( ........................................................................... )<br>
+                  ผู้อำนวยการหลักสูตร / คณะกรรมการดำเนินงาน AITC 2026<br>
+                  วันที่ ............ / ............................ / 2569
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.form-body -->
+    </div><!-- /#panelPartB -->
+
+  </div><!-- /.sheet-container -->
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalResetTitle">
+      <h3 id="modalResetTitle" style="margin:0 0 8px 0; font-size:16px; color:var(--ink-main);">Clear All Form Entries?</h3>
+      <p style="margin:0 0 18px 0; font-size:13.5px; color:var(--ink-body);">
+        This will reset all ratings, checkboxes, and comments in this form. Do you want to continue?
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="u-btn u-btn-clear" style="color:#334155; border-color:#cbd5e1;" onclick="closeResetModal()">Cancel</button>
+        <button type="button" class="u-btn" style="background:#dc2626; color:#ffffff;" onclick="confirmReset()">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v1';
+    var currentMode = 'partA';
+
+    var LIKERT_DATA = [
+      {
+        cat: '2.1 Course Design & Objectives',
+        items: [
+          '1. The course objectives were clearly communicated and achieved by the end of the training.',
+          '2. The flow from Module 1 (SEP: Concept to Practice) to Module 2 (BCG: Small to Large Enterprise) was logical.',
+          '3. The balance between classroom lectures, field excursions, and focus group workshops was appropriate.',
+          '4. The overall training duration and daily schedule pacing were manageable.'
+        ]
+      },
+      {
+        cat: '2.2 Speakers, Materials & Mentoring',
+        items: [
+          '5. Speakers demonstrated strong expertise and shared accurate, practical knowledge.',
+          '6. Handouts, slides, and web worksheets were clear and easy to use.',
+          '7. Focus group moderators and mentors provided helpful advice for developing my country proposal.'
+        ]
+      },
+      {
+        cat: '2.3 Field Excursions & Practical Learning',
+        items: [
+          '8. Field visits to Royal Projects and community enterprises reinforced classroom concepts effectively.',
+          '9. Host sites shared realistic operational details (costs, quality standards, and challenges).'
+        ]
+      },
+      {
+        cat: '2.4 Knowledge Gain & Home-Country Applicability',
+        items: [
+          '10. I now have a clearer understanding of how SEP and the BCG model work together for food security.',
+          '11. I feel confident adapting selected Thai practices using local crops, by-products, and institutions in my country.',
+          '12. Preparing the final Proposal Presentation helped turn training insights into a realistic action plan.'
+        ]
+      },
+      {
+        cat: '2.5 Course Management & Logistics',
+        items: [
+          '13. Communication and support from Silpakorn University and TICA staff were prompt and reliable.',
+          '14. Training rooms, audiovisual equipment, and internet access supported learning smoothly.',
+          '15. Accommodation, transportation, and meals (including Halal/dietary needs) were well organized.',
+          '16. Overall satisfaction with this AITC 2026 training programme.'
+        ]
+      }
+    ];
+
+    var SESSION_DATA = [
+      {
+        cat: 'Module 1 Lectures (10–16 Nov 2026): From Concept to Practice',
+        items: [
+          'L1 (10 Nov): BCG Model & Food Security Based on SEP — Prof. Emeritus Dr. Attachai',
+          'L2 (10 Nov): SEP Farming Management for Farmers & Communities — Assoc. Prof. Dr. Somkiat',
+          'L3 (14 Nov): Adaptation & Mitigation for Food Insecurity — Assist. Prof. Dr. Umarat',
+          'L4 (14 Nov): Smart Farming in a Changing Climate — Assist. Prof. Dr. Phisit',
+          'L5 (16 Nov): Design Thinking Based on SEP — Assist. Prof. Dr. Phisit'
+        ]
+      },
+      {
+        cat: 'Module 1 Excursions (12–13 Nov 2026): Royal Projects in Phetchaburi',
+        items: [
+          'Ex1 (12 Nov): Huai Sai Royal Dev. Study Center (Soil Rehabilitation, Vetiver & Biochar)',
+          'Ex2 (13 Nov AM): Ban Laem Zero-Waste Sea Farm Royal Project',
+          'Ex3 (13 Nov PM): Royal Laem Phak Bia Environmental Research & Development Project'
+        ]
+      },
+      {
+        cat: 'Module 2 Lectures (17–26 Nov 2026): Small to Large Enterprise Model',
+        items: [
+          'L6–L7 (17 Nov): BCG Operations for Farmers/Communities & Food Security — Dr. Thirarat',
+          'L8–L9 (20 Nov): BCG in Agribusiness (Small to Large) & Supporting Policies — Dr. Thirarat',
+          'L10 (23 Nov AM): Plant Genetic Diversity & Food Security through SEP — Assist. Prof. Dr. Alisa',
+          'L11 (23 Nov PM): Bacillus megaterium (BM) for Sustainable Agriculture — Assist. Prof. Dr. Pawat',
+          'L12 (26 Nov AM): SEP for Small-Scale Farmers & PSU Institutional Model — Assoc. Prof. Dr. Opat',
+          'L13 (26 Nov PM): Agricultural By-Products to Animal Feed (Cassava & Ruminants) — Assoc. Prof. Dr. Pramote & Dr. Siwaporn'
+        ]
+      },
+      {
+        cat: 'Module 2 Excursions (18–24 Nov 2026): Community & Commercial Enterprises',
+        items: [
+          'Ex4 (18 Nov AM): Community Rice Center Enterprise, Rai Makham, Ban Lat',
+          'Ex5 (18 Nov PM): Phetchaburi Halal Meat Processing Community, Tha Rang, Ban Laem',
+          'Ex6 (19 Nov AM): Farm Management Innovation under GAP Standard (Chives)',
+          'Ex7 (19 Nov PM): Community Enterprise for Agricultural Processing, Thap Tai, Hua-Hin',
+          'Ex8 (21 Nov): Biomass to High-Value Products, Baan Khong Ta Yang Community Forest',
+          'Ex9 (24 Nov AM): Community Crab Bank, Hat Chao Samran – Laem Phak Bia',
+          'Ex10 (24 Nov PM): Aquaculture Business Model, Phetchaburi (Manit Aquaculture)'
+        ]
+      },
+      {
+        cat: 'Workshops & Final Presentation',
+        items: [
+          'Country Report (11 Nov), Focus Group M1 (16 Nov) & M2 (25 Nov), Proposal Presentation (27–28 Nov)'
+        ]
+      }
+    ];
+
+    var OBJECTIVES = [
+      {
+        id: 'obj1',
+        title: '1. ผู้เข้าอบรมเข้าใจกรอบคิด SEP และเชื่อมโยงสู่การปฏิบัติจริงระดับฟาร์ม (Module 1)',
+        placeholder: 'ใบงาน Focus Group M1 (16 พ.ย.), ค่าเฉลี่ยข้อ 10 = ___ / 5'
+      },
+      {
+        id: 'obj2',
+        title: '2. เห็นแนวทางนำ BCG Model, มาตรฐาน GAP/Halal และวัสดุเหลือทิ้งไปพัฒนาวิสาหกิจ (Module 2)',
+        placeholder: 'ตารางยุทธศาสตร์ข้อ 3.3 ใบงาน M2 (25 พ.ย.), ผลประเมินดูงาน'
+      },
+      {
+        id: 'obj3',
+        title: '3. สามารถจัดทำข้อเสนอโครงการที่นำไปปรับใช้ได้จริงในบริบทประเทศตนเอง',
+        placeholder: 'ผลคะแนน Proposal Presentation (27–28 พ.ย.) เฉลี่ย ___ / 100'
+      },
+      {
+        id: 'obj4',
+        title: '4. เกิดการแลกเปลี่ยนประสบการณ์และเครือข่ายความร่วมมือทางวิชาการระหว่างประเทศ',
+        placeholder: 'จำนวนผู้ผ่านการอบรม ___ คน จาก ___ ประเทศ, ความพึงพอใจรวม ___ / 5'
+      }
+    ];
+
+    var state = {
+      likert: {},
+      sessQ: {},
+      sessU: {},
+      sessTop: {},
+      fields: {},
+      bchks: {},
+      objStatus: {}
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nl2br(str) {
+      return escapeHtml(str).replace(/\r?\n/g, '<br>');
+    }
+
+    function buildDynamicTables() {
+      var lb = document.getElementById('likertBody');
+      var qCount = 0;
+      LIKERT_DATA.forEach(function (g) {
+        var trCat = document.createElement('tr');
+        trCat.className = 'cat-row';
+        trCat.innerHTML = '<td colspan="2">' + g.cat + '</td>';
+        lb.appendChild(trCat);
+
+        g.items.forEach(function (txt) {
+          qCount++;
+          var qid = 'q' + qCount;
+          var btns = [5, 4, 3, 2, 1].map(function (n) {
+            return '<button type="button" class="rate-btn" data-qid="' + qid + '" data-val="' + n + '" onclick="pickLikert(\'' + qid + '\',' + n + ')">' + n + '</button>';
+          }).join('');
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + txt + '</td>' +
+            '<td style="text-align:center;">' +
+              '<div class="rate-wrap">' + btns + '</div>' +
+              '<span class="print-rate-txt" id="pr_' + qid + '">____ / 5</span>' +
+            '</td>';
+          lb.appendChild(tr);
+        });
+      });
+
+      var sb = document.getElementById('sessionBody');
+      var sCount = 0;
+      SESSION_DATA.forEach(function (g) {
+        var trCat = document.createElement('tr');
+        trCat.className = 'cat-row';
+        trCat.innerHTML = '<td colspan="4">' + g.cat + '</td>';
+        sb.appendChild(trCat);
+
+        g.items.forEach(function (txt) {
+          sCount++;
+          var sid = 's' + sCount;
+          var qBtns = [5, 4, 3, 2, 1].map(function (n) {
+            return '<button type="button" class="rate-btn" style="width:26px;height:25px;font-size:11.5px;" data-sq="' + sid + '" data-val="' + n + '" onclick="pickSessQ(\'' + sid + '\',' + n + ')">' + n + '</button>';
+          }).join('');
+          var uBtns = ['H', 'M', 'L'].map(function (u) {
+            return '<button type="button" class="util-btn" data-su="' + sid + '" data-val="' + u + '" onclick="pickSessU(\'' + sid + '\',\'' + u + '\')">' + u + '</button>';
+          }).join(' ');
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + txt + '</td>' +
+            '<td style="text-align:center;">' +
+              '<div class="rate-wrap">' + qBtns + '</div>' +
+              '<span class="print-rate-txt" id="psq_' + sid + '">____ / 5</span>' +
+            '</td>' +
+            '<td style="text-align:center;">' +
+              '<div class="util-wrap">' + uBtns + '</div>' +
+              '<span class="print-rate-txt" id="psu_' + sid + '">[ ]H [ ]M [ ]L</span>' +
+            '</td>' +
+            '<td style="text-align:center;">' +
+              '<input type="checkbox" data-stop="' + sid + '" onchange="toggleTop(\'' + sid + '\', this.checked)" style="width:16px;height:16px;accent-color:#166534;cursor:pointer;" />' +
+            '</td>';
+          sb.appendChild(tr);
+        });
+      });
+
+      var ob = document.getElementById('objectiveBody');
+      OBJECTIVES.forEach(function (obj) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + obj.title + '</strong></td>' +
+          '<td>' +
+            '<select id="' + obj.id + '_st" onchange="pickObjStatus(\'' + obj.id + '\', this.value)">' +
+              '<option value="">-- เลือกผลประเมิน --</option>' +
+              '<option value="บรรลุตามวัตถุประสงค์">บรรลุตามวัตถุประสงค์</option>' +
+              '<option value="บรรลุบางส่วน">บรรลุบางส่วน</option>' +
+              '<option value="ควรปรับปรุงเพิ่มเติม">ควรปรับปรุงเพิ่มเติม</option>' +
+            '</select>' +
+            '<div class="print-mirror" data-mirror="' + obj.id + '_st"></div>' +
+          '</td>' +
+          '<td>' +
+            '<textarea id="' + obj.id + '_ev" data-field="' + obj.id + '_ev" placeholder="' + obj.placeholder + '"></textarea>' +
+            '<div class="print-mirror" data-mirror="' + obj.id + '_ev"></div>' +
+          '</td>' +
+          '<td>' +
+            '<textarea id="' + obj.id + '_nt" data-field="' + obj.id + '_nt" placeholder="ข้อสังเกตเพิ่มเติม..."></textarea>' +
+            '<div class="print-mirror" data-mirror="' + obj.id + '_nt"></div>' +
+          '</td>';
+        ob.appendChild(tr);
+      });
+    }
+
+    function syncTextarea(ta) {
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(74, ta.scrollHeight) + 'px';
+      var key = ta.getAttribute('data-field');
+      if (key) {
+        var mirror = document.querySelector('[data-mirror="' + key + '"]');
+        if (mirror) mirror.textContent = ta.value.trim() ? ta.value : '(Not specified)';
+      }
+    }
+
+    function syncAllMirrors() {
+      document.querySelectorAll('#tica-eval-app textarea').forEach(syncTextarea);
+      OBJECTIVES.forEach(function (obj) {
+        var sel = document.getElementById(obj.id + '_st');
+        var m = document.querySelector('[data-mirror="' + obj.id + '_st"]');
+        if (sel && m) m.textContent = sel.value || '[ ] บรรลุ  [ ] บางส่วน  [ ] ปรับปรุง';
+      });
+    }
+
+    function updateProgressUI() {
+      var ratedKeys = Object.keys(state.likert).filter(function (k) { return state.likert[k] > 0; });
+      var count = ratedKeys.length;
+      var pct = Math.round((count / 16) * 100);
+      document.getElementById('likertMeterFill').style.width = pct + '%';
+      document.getElementById('likertProgressLabel').textContent = count + ' / 16 Rated';
+      if (count === 0) {
+        document.getElementById('likertAvgLabel').textContent = 'Average: —';
+      } else {
+        var sum = ratedKeys.reduce(function (a, k) { return a + state.likert[k]; }, 0);
+        document.getElementById('likertAvgLabel').textContent = 'Average: ' + (sum / count).toFixed(2) + ' / 5.00';
+      }
+    }
+
+    function refreshUI() {
+      document.querySelectorAll('[data-qid]').forEach(function (btn) {
+        var qid = btn.getAttribute('data-qid');
+        var val = parseInt(btn.getAttribute('data-val'), 10);
+        btn.classList.toggle('active', state.likert[qid] === val);
+      });
+      for (var i = 1; i <= 16; i++) {
+        var pr = document.getElementById('pr_q' + i);
+        if (pr) pr.textContent = state.likert['q' + i] ? (state.likert['q' + i] + ' / 5') : '____ / 5';
+      }
+
+      document.querySelectorAll('[data-sq]').forEach(function (btn) {
+        var sid = btn.getAttribute('data-sq');
+        var val = parseInt(btn.getAttribute('data-val'), 10);
+        btn.classList.toggle('active', state.sessQ[sid] === val);
+      });
+      document.querySelectorAll('[data-su]').forEach(function (btn) {
+        var sid = btn.getAttribute('data-su');
+        var val = btn.getAttribute('data-val');
+        btn.classList.toggle('active', state.sessU[sid] === val);
+      });
+      document.querySelectorAll('[data-stop]').forEach(function (chk) {
+        var sid = chk.getAttribute('data-stop');
+        chk.checked = !!state.sessTop[sid];
+      });
+
+      for (var j = 1; j <= 22; j++) {
+        var sid = 's' + j;
+        var psq = document.getElementById('psq_' + sid);
+        var psu = document.getElementById('psu_' + sid);
+        if (psq) psq.textContent = state.sessQ[sid] ? (state.sessQ[sid] + ' / 5') : '____ / 5';
+        if (psu) psu.textContent = state.sessU[sid] ? state.sessU[sid] : '[ ]H [ ]M [ ]L';
+      }
+
+      document.querySelectorAll('[data-field]').forEach(function (el) {
+        var k = el.getAttribute('data-field');
+        el.value = state.fields[k] || '';
+      });
+
+      document.querySelectorAll('[data-bchk]').forEach(function (chk) {
+        var k = chk.getAttribute('data-bchk');
+        chk.checked = !!state.bchks[k];
+        var chip = chk.closest('.chk-chip');
+        if (chip) chip.classList.toggle('checked', chk.checked);
+      });
+
+      OBJECTIVES.forEach(function (obj) {
+        var sel = document.getElementById(obj.id + '_st');
+        if (sel) sel.value = state.objStatus[obj.id] || '';
+      });
+
+      updateProgressUI();
+      syncAllMirrors();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        var lbl = document.getElementById('saveIndicatorText');
+        if (lbl) {
+          var t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          lbl.textContent = 'Saved (' + t + ')';
+        }
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          state.likert = p.likert || {};
+          state.sessQ = p.sessQ || {};
+          state.sessU = p.sessU || {};
+          state.sessTop = p.sessTop || {};
+          state.fields = p.fields || {};
+          state.bchks = p.bchks || {};
+          state.objStatus = p.objStatus || {};
+        }
+      } catch (e) {}
+      refreshUI();
+    }
+
+    window.switchMode = function (mode) {
+      currentMode = mode;
+      document.getElementById('panelPartA').classList.toggle('active', mode === 'partA');
+      document.getElementById('panelPartB').classList.toggle('active', mode === 'partB');
+      document.getElementById('btnViewA').classList.toggle('active', mode === 'partA');
+      document.getElementById('btnViewB').classList.toggle('active', mode === 'partB');
+      syncAllMirrors();
+    };
+
+    window.pickLikert = function (qid, val) {
+      state.likert[qid] = (state.likert[qid] === val) ? 0 : val;
+      refreshUI();
+      saveState();
+    };
+
+    window.pickSessQ = function (sid, val) {
+      state.sessQ[sid] = (state.sessQ[sid] === val) ? 0 : val;
+      refreshUI();
+      saveState();
+    };
+
+    window.pickSessU = function (sid, val) {
+      state.sessU[sid] = (state.sessU[sid] === val) ? '' : val;
+      refreshUI();
+      saveState();
+    };
+
+    window.toggleTop = function (sid, checked) {
+      state.sessTop[sid] = checked;
+      saveState();
+    };
+
+    window.pickObjStatus = function (oid, val) {
+      state.objStatus[oid] = val;
+      syncAllMirrors();
+      saveState();
+    };
+
+    window.openResetModal = function () {
+      document.getElementById('resetModal').classList.add('active');
+    };
+    window.closeResetModal = function () {
+      document.getElementById('resetModal').classList.remove('active');
+    };
+    window.confirmReset = function () {
+      state = { likert: {}, sessQ: {}, sessU: {}, sessTop: {}, fields: {}, bchks: {}, objStatus: {} };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      refreshUI();
+      closeResetModal();
+      document.getElementById('saveIndicatorText').textContent = 'Cleared';
+    };
+
+    window.printCurrentView = function () {
+      syncAllMirrors();
+      window.print();
+    };
+
+    // Word Export Engine (.doc) for Active View (Part A or Part B)
+    function buildPartAWord() {
+      var country = state.fields.a_country ? escapeHtml(state.fields.a_country) : '........................................................';
+      var name = state.fields.a_name ? escapeHtml(state.fields.a_name) : '........................................................';
+
+      function bm(k) { return state.bchks[k] ? '&#9745;' : '&#9744;'; }
+
+      var orgLine = bm('org_gov') + ' Ministry/Govt &nbsp; ' + bm('org_uni') + ' University/Research &nbsp; ' + bm('org_ext') + ' Extension &nbsp; ' + bm('org_oth') + ' Other';
+      var fldLine = bm('fld_crop') + ' Crops &nbsp; ' + bm('fld_live') + ' Livestock &nbsp; ' + bm('fld_fish') + ' Fisheries &nbsp; ' + bm('fld_agri') + ' Agribusiness/Policy';
+
+      var lRows = '';
+      var qn = 0;
+      LIKERT_DATA.forEach(function (g) {
+        lRows += '<tr><td colspan="6" style="background:#f0fdf4; color:#14532d; font-weight:bold;">' + g.cat + '</td></tr>';
+        g.items.forEach(function (txt, idx) {
+          qn++;
+          var sel = state.likert['q' + qn] || 0;
+          var bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+          var cols = [5, 4, 3, 2, 1].map(function (n) {
+            return '<td align="center" style="background:' + bg + '; width:7%;">' + (sel === n ? '<b>&#9745;</b>' : '&#9744;') + '</td>';
+          }).join('');
+          lRows += '<tr style="page-break-inside:avoid;"><td style="background:' + bg + '; width:65%;">' + txt + '</td>' + cols + '</tr>';
+        });
+      });
+
+      var sRows = '';
+      var sn = 0;
+      SESSION_DATA.forEach(function (g) {
+        sRows += '<tr><td colspan="4" style="background:#f0fdf4; color:#14532d; font-weight:bold;">' + g.cat + '</td></tr>';
+        g.items.forEach(function (txt, idx) {
+          sn++;
+          var sid = 's' + sn;
+          var bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+          var qv = state.sessQ[sid] ? ('<b>' + state.sessQ[sid] + ' / 5</b>') : '____ / 5';
+          var uv = state.sessU[sid] || '';
+          var uStr = (uv === 'H' ? '<b>&#9745;H</b>' : '&#9744;H') + ' ' + (uv === 'M' ? '<b>&#9745;M</b>' : '&#9744;M') + ' ' + (uv === 'L' ? '<b>&#9745;L</b>' : '&#9744;L');
+          var tv = state.sessTop[sid] ? '<b>&#9745;</b>' : '&#9744;';
+          sRows += '<tr style="page-break-inside:avoid;"><td style="background:' + bg + '; width:60%;">' + txt + '</td><td align="center" style="background:' + bg + '; width:13%;">' + qv + '</td><td align="center" style="background:' + bg + '; width:19%;">' + uStr + '</td><td align="center" style="background:' + bg + '; width:8%;">' + tv + '</td></tr>';
+        });
+      });
+
+      var blank = '<br>.............................................................................................................................................................<br>.............................................................................................................................................................';
+      var q1 = state.fields.a_q1 ? nl2br(state.fields.a_q1) : blank;
+      var q2 = state.fields.a_q2 ? nl2br(state.fields.a_q2) : blank;
+      var q3 = state.fields.a_q3 ? nl2br(state.fields.a_q3) : blank;
+      var q4 = state.fields.a_q4 ? nl2br(state.fields.a_q4) : blank;
+
+      return '' +
+        '<table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse; background:#142d4c; color:#ffffff; margin-bottom:8px;">' +
+          '<tr><td align="center" style="border:1px solid #142d4c;">' +
+            '<div style="font-size:12pt; font-weight:bold; color:#fde68a;">THAILAND INTERNATIONAL COOPERATION AGENCY (TICA) &amp; SILPAKORN UNIVERSITY</div>' +
+            '<div style="font-size:16.5pt; font-weight:bold; color:#ffffff;">PART A: COURSE EVALUATION &amp; PARTICIPANT SATISFACTION FORM</div>' +
+            '<div style="font-size:12pt; color:#e2e8f0;">AITC 2026: BCG Model and Food Security Based on Sufficiency Economy Philosophy (SEP): Small to Large Enterprise (9–29 Nov 2026)</div>' +
+          '</td></tr>' +
+        '</table>' +
+        '<div class="sec-hdr" style="background:#14532d;">SECTION 1: PARTICIPANT BACKGROUND (Optional)</div>' +
+        '<table class="w-tbl" style="margin-bottom:8px;">' +
+          '<tr><td width="50%"><b>Country:</b> ' + country + '</td><td width="50%"><b>Name (Optional):</b> ' + name + '</td></tr>' +
+          '<tr><td><b>Organization:</b> ' + orgLine + '</td><td><b>Primary Field:</b> ' + fldLine + '</td></tr>' +
+        '</table>' +
+        '<div class="sec-hdr" style="background:#142d4c;">SECTION 2: COURSE QUALITY, LEARNING &amp; LOGISTICS (5 = Highest, 1 = Lowest)</div>' +
+        '<table class="w-tbl" style="margin-bottom:10px;">' +
+          '<thead><tr style="background:#f1f5f9;"><th width="65%" align="left">Evaluation Statement</th><th width="7%" align="center">5</th><th width="7%" align="center">4</th><th width="7%" align="center">3</th><th width="7%" align="center">2</th><th width="7%" align="center">1</th></tr></thead>' +
+          '<tbody>' + lRows + '</tbody>' +
+        '</table>' +
+        '<br clear="all" style="page-break-before:always" />' +
+        '<div class="sec-hdr" style="background:#142d4c;">SECTION 3: SESSION-BY-SESSION QUALITY &amp; USEFULNESS BACK HOME</div>' +
+        '<table class="w-tbl" style="margin-bottom:10px;">' +
+          '<thead><tr style="background:#f1f5f9;"><th width="60%" align="left">Training Activity</th><th width="13%" align="center">Quality (1–5)</th><th width="19%" align="center">Usefulness (H/M/L)</th><th width="8%" align="center">Top 3</th></tr></thead>' +
+          '<tbody>' + sRows + '</tbody>' +
+        '</table>' +
+        '<div class="sec-hdr" style="background:#14532d;">SECTION 4: COMMENTS &amp; SUGGESTIONS (Open-Ended)</div>' +
+        '<table class="w-tbl">' +
+          '<tr style="page-break-inside:avoid;"><td><b>4.1 Which aspects of this course did you find most beneficial, and why?</b><br>' + q1 + '</td></tr>' +
+          '<tr style="page-break-inside:avoid;"><td style="background:#f8fafc;"><b>4.2 Which course topics, field visits, or organizational arrangements would benefit from revision or improvement in future training programmes?</b><br>' + q2 + '</td></tr>' +
+          '<tr style="page-break-inside:avoid;"><td><b>4.3 What initial practical action do you intend to implement upon returning to your home country, and what potential challenges or barriers do you anticipate?</b><br>' + q3 + '</td></tr>' +
+          '<tr style="page-break-inside:avoid;"><td style="background:#f8fafc;"><b>4.4 Any additional comments, suggestions, or recommendations for AITC-2026 staff to improve future training programmes?</b><br>' + q4 + '</td></tr>' +
+        '</table>';
+    }
+
+    function buildPartBWord() {
+      var dot = '........................................................................................................................................<br>........................................................................................................................................';
+      function fd(k) { return state.fields[k] ? nl2br(state.fields[k]) : dot; }
+
+      var objRows = '';
+      OBJECTIVES.forEach(function (obj, idx) {
+        var st = state.objStatus[obj.id] || '';
+        var stTxt =
+          (st === 'บรรลุตามวัตถุประสงค์' ? '<b>&#9745; บรรลุตามเป้า</b>' : '&#9744; บรรลุตามเป้า') + '<br>' +
+          (st === 'บรรลุบางส่วน' ? '<b>&#9745; บรรลุบางส่วน</b>' : '&#9744; บรรลุบางส่วน') + '<br>' +
+          (st === 'ควรปรับปรุงเพิ่มเติม' ? '<b>&#9745; ควรปรับปรุงเพิ่ม</b>' : '&#9744; ควรปรับปรุงเพิ่ม');
+        var ev = state.fields[obj.id + '_ev'] ? nl2br(state.fields[obj.id + '_ev']) : escapeHtml(obj.placeholder);
+        var nt = state.fields[obj.id + '_nt'] ? nl2br(state.fields[obj.id + '_nt']) : '........................................<br>........................................';
+        var bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+        objRows += '<tr style="page-break-inside:avoid;"><td width="32%" style="background:' + bg + ';"><b>' + obj.title + '</b></td><td width="20%" style="background:' + bg + ';">' + stTxt + '</td><td width="25%" style="background:' + bg + ';">' + ev + '</td><td width="23%" style="background:' + bg + ';">' + nt + '</td></tr>';
+      });
+
+      return '' +
+        '<table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse; background:#14532d; color:#ffffff; margin-bottom:8px;">' +
+          '<tr><td align="center" style="border:1px solid #14532d;">' +
+            '<div style="font-size:12pt; font-weight:bold; color:#fde68a;">สำหรับคณะผู้จัดหลักสูตรเพื่อรายงานเสนอกรมความร่วมมือระหว่างประเทศ (TICA)</div>' +
+            '<div style="font-size:16.5pt; font-weight:bold; color:#ffffff;">PART B: บันทึกข้อสะท้อนผลจากมุมมองผู้จัดหลักสูตร (Organizer’s Reflection)</div>' +
+            '<div style="font-size:12pt; color:#d1fae5;">หลักสูตร BCG Model and Food Security Based on SEP: Small to Large Enterprise (9–29 พ.ย. 2569)</div>' +
+          '</td></tr>' +
+        '</table>' +
+        '<div class="sec-hdr" style="background:#142d4c;">ส่วนที่ 1: ภาพรวมการดำเนินงานตลอดหลักสูตร (มุมมองผู้จัด)</div>' +
+        '<table class="w-tbl" style="margin-bottom:10px;">' +
+          '<tr><td width="28%" style="background:#f1f5f9;"><b>1.1 ภาพรวมการจัดการเรียนการสอนและดูงาน</b></td><td width="72%">' + fd('b_overview') + '</td></tr>' +
+          '<tr><td style="background:#f1f5f9;"><b>1.2 ปัญหา อุปสรรคหน้างาน และวิธีแก้ไข</b></td><td style="background:#f8fafc;">' + fd('b_issues') + '</td></tr>' +
+          '<tr><td style="background:#f1f5f9;"><b>1.3 จุดเด่นและพื้นที่ดูงานที่เห็นผลชัดที่สุด</b></td><td>' + fd('b_highlights') + '</td></tr>' +
+        '</table>' +
+        '<div class="sec-hdr" style="background:#14532d;">ส่วนที่ 2: การประเมินความบรรลุวัตถุประสงค์ของหลักสูตร</div>' +
+        '<table class="w-tbl" style="margin-bottom:10px;">' +
+          '<thead><tr style="background:#f1f5f9;"><th width="32%" align="left">วัตถุประสงค์หลัก</th><th width="20%" align="left">ระดับความสำเร็จ</th><th width="25%" align="left">หลักฐาน / ผลลัพธ์จริง</th><th width="23%" align="left">ข้อสังเกตจากผู้จัด</th></tr></thead>' +
+          '<tbody>' + objRows + '</tbody>' +
+        '</table>' +
+        '<div class="sec-hdr" style="background:#92400e;">ส่วนที่ 3: สรุปคอมเมนต์ ข้อเสนอแนะของผู้เข้าอบรม และแนวทางปรับปรุงรุ่นถัดไป</div>' +
+        '<table class="w-tbl" style="margin-bottom:14px;">' +
+          '<thead><tr style="background:#f1f5f9;"><th width="22%" align="left">ประเด็น</th><th width="40%" align="left">สรุปคอมเมนต์ผู้เข้าอบรม</th><th width="38%" align="left">แนวทางปรับปรุงสำหรับรุ่นถัดไป</th></tr></thead>' +
+          '<tbody>' +
+            '<tr><td style="background:#f1f5f9;"><b>3.1 เนื้อหาวิชาการและวิทยากร</b></td><td>' + fd('b_fb_acad') + '</td><td>' + fd('b_imp_acad') + '</td></tr>' +
+            '<tr><td style="background:#f1f5f9;"><b>3.2 การศึกษาดูงานและภาคปฏิบัติ</b></td><td style="background:#f8fafc;">' + fd('b_fb_exc') + '</td><td style="background:#f8fafc;">' + fd('b_imp_exc') + '</td></tr>' +
+            '<tr><td style="background:#f1f5f9;"><b>3.3 การนำไปใช้จริงในประเทศผู้เข้าอบรม</b></td><td>' + fd('b_fb_app') + '</td><td>' + fd('b_imp_app') + '</td></tr>' +
+            '<tr><td style="background:#f1f5f9;"><b>3.4 การบริหารจัดการ (สถานที่ อาหาร ที่พัก)</b></td><td style="background:#f8fafc;">' + fd('b_fb_log') + '</td><td style="background:#f8fafc;">' + fd('b_imp_log') + '</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+        '<br><table width="100%" cellpadding="6" cellspacing="0" style="border:none; page-break-inside:avoid;"><tr>' +
+          '<td width="50%" align="center" style="border:none;">ลงชื่อ _____________________________________<br><b>ผู้สรุปและจัดทำรายงาน (Course Coordinator)</b><br>( .................................................................... )<br>คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร<br>วันที่ .......... / .......................... / 2569</td>' +
+          '<td width="50%" align="center" style="border:none;">ลงชื่อ _____________________________________<br><b>ผู้รับรองรายงาน (Course Director)</b><br>( .................................................................... )<br>ผู้อำนวยการหลักสูตร / คณะกรรมการดำเนินงาน AITC 2026<br>วันที่ .......... / .......................... / 2569</td>' +
+        '</tr></table>';
+    }
+
+    window.exportCurrentWord = function () {
+      var content = (currentMode === 'partA') ? buildPartAWord() : buildPartBWord();
+      var filename = (currentMode === 'partA')
+        ? 'AITC2026_PartA_Participant_Evaluation.doc'
+        : 'AITC2026_PartB_Organizer_Reflection.doc';
+
+      var wordDoc =
+        '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+        '<head><meta charset="utf-8"><title>AITC 2026 Evaluation</title>' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->' +
+        '<style>' +
+        '@page WordSection1 { size: 21.0cm 29.7cm; margin: 1.2cm 1.4cm; }' +
+        'div.WordSection1 { page: WordSection1; font-family: "TH Sarabun New", "Sarabun", Tahoma, sans-serif; font-size: 13.5pt; color: #0f172a; line-height: 1.25; }' +
+        '.sec-hdr { color: #ffffff; font-weight: bold; font-size: 13.5pt; padding: 4px 8px; margin-top: 6px; }' +
+        'table.w-tbl { width: 100%; border-collapse: collapse; }' +
+        'table.w-tbl th, table.w-tbl td { border: 1px solid #64748b; padding: 4px 6px; font-family: "TH Sarabun New", "Sarabun", Tahoma, sans-serif; font-size: 12.5pt; vertical-align: top; }' +
+        '</style></head><body><div class="WordSection1">' + content + '</div></body></html>';
+
+      var blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    };
+
+    // Initialize
+    buildDynamicTables();
+
+    document.querySelectorAll('#tica-eval-app [data-field]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        state.fields[el.getAttribute('data-field')] = el.value;
+        if (el.tagName.toLowerCase() === 'textarea') syncTextarea(el);
+        saveState();
+      });
+    });
+
+    document.querySelectorAll('#tica-eval-app [data-bchk]').forEach(function (chk) {
+      chk.addEventListener('change', function () {
+        state.bchks[chk.getAttribute('data-bchk')] = chk.checked;
+        var chip = chk.closest('.chk-chip');
+        if (chip) chip.classList.toggle('checked', chk.checked);
+        saveState();
+      });
+    });
+
+    window.addEventListener('beforeprint', syncAllMirrors);
+    loadState();
+  })();
+</script>
+</body>
+</html>
