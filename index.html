@@ -135,22 +135,15 @@
       border-color: #ef4444;
     }
 
-    .u-btn-word {
-      background: #1d4ed8;
+    .u-btn-word-primary {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
       color: #ffffff;
-      border-color: #3b82f6;
+      border-color: #60a5fa;
+      padding: 8px 16px;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
     }
-    .u-btn-word:hover { background: #1e40af; }
-
-    .u-btn-print {
-      background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
-      color: #ffffff;
-      border-color: #22c55e;
-      padding: 8px 15px;
-      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.35);
-    }
-    .u-btn-print:hover {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    .u-btn-word-primary:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       transform: translateY(-1px);
     }
 
@@ -362,17 +355,6 @@
       line-height: 1.5;
     }
 
-    /* Grids & Inputs */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 760px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
     .f-group { margin-bottom: 15px; }
     .f-group:last-child { margin-bottom: 0; }
 
@@ -384,14 +366,6 @@
       margin-bottom: 5px;
     }
 
-    .f-sub {
-      display: block;
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
     select,
     textarea {
       width: 100%;
@@ -405,7 +379,6 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input[type="text"]:focus,
     select:focus,
     textarea:focus {
       outline: none;
@@ -431,11 +404,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border: 1px solid var(--border-soft);
       border-radius: 7px;
       background: #fcfcfd;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -650,29 +623,21 @@
       transition: width 0.2s ease;
     }
 
-    /* Print Mirrors */
-    .print-mirror {
-      display: none;
-      white-space: pre-wrap;
-      word-break: break-word;
-      font-size: 12px;
-      line-height: 1.45;
-      color: #000000;
-      padding: 7px 9px;
-      border: 1px solid #64748b;
-      border-radius: 4px;
-      background: #ffffff;
-      min-height: 44px;
+    /* Bottom Export Callout Bar */
+    .bottom-export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 6px;
     }
 
-    .print-rate-txt {
-      display: none;
-      font-weight: 700;
-      font-size: 11.5px;
-      color: #000000;
-    }
-
-    /* Sign-Off Grid */
+    /* Sign-Off Grid (Part B) */
     .sign-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -727,159 +692,6 @@
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border-soft);
     }
-
-    /* A4 Print-to-PDF Styling */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 11mm 13mm;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        font-size: 11px !important;
-      }
-
-      #tica-eval-app {
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .utility-bar,
-      .flow-ribbon,
-      .readiness-bar-wrap,
-      .top3-bar,
-      .modal-backdrop,
-      .f-sub {
-        display: none !important;
-      }
-
-      .sheet-container {
-        border: none !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-      }
-
-      .header-banner {
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 0 0 10px 0 !important;
-        border-bottom: 2px solid #000000 !important;
-        margin-bottom: 12px !important;
-      }
-
-      .header-top-row {
-        color: #1e293b !important;
-        border-bottom: 1px solid #64748b !important;
-        padding-bottom: 4px !important;
-        margin-bottom: 7px !important;
-      }
-
-      .header-badge {
-        background: #f1f5f9 !important;
-        color: #000000 !important;
-        border: 1px solid #000000 !important;
-      }
-
-      .module-main-title {
-        color: #000000 !important;
-        font-size: 15px !important;
-        margin-bottom: 4px !important;
-      }
-
-      .activity-subtitle {
-        color: #142d4c !important;
-        font-size: 12.5px !important;
-        margin-bottom: 6px !important;
-      }
-
-      .session-meta-box {
-        background: #f8fafc !important;
-        color: #000000 !important;
-        border: 1px solid #64748b !important;
-        padding: 6px 10px !important;
-        font-size: 10.5px !important;
-      }
-      .session-meta-box strong { color: #000000 !important; }
-
-      .form-body { padding: 0 !important; }
-
-      .sec-block {
-        margin-bottom: 12px !important;
-        border: 1px solid #475569 !important;
-        border-radius: 4px !important;
-      }
-
-      .sec-head {
-        background: #e2e8f0 !important;
-        padding: 6px 10px !important;
-        border-bottom: 1px solid #475569 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .sec-inner { padding: 9px 10px !important; }
-
-      .tip-callout {
-        padding: 7px 10px !important;
-        font-size: 10.5px !important;
-        margin-bottom: 10px !important;
-      }
-
-      .eval-table th,
-      .eval-table td {
-        padding: 4px 6px !important;
-        font-size: 10.5px !important;
-      }
-
-      .eval-table tr {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-
-      .rate-wrap,
-      .util-wrap,
-      .top3-chk {
-        display: none !important;
-      }
-
-      .print-rate-txt {
-        display: inline !important;
-      }
-
-      textarea,
-      select {
-        display: none !important;
-      }
-
-      input[type="text"] {
-        border: 1px solid #64748b !important;
-        padding: 4px 6px !important;
-        font-size: 11px !important;
-      }
-      input::placeholder {
-        color: transparent !important;
-      }
-
-      .print-mirror {
-        display: block !important;
-      }
-
-      .top3-summary-box {
-        background: #f8fafc !important;
-        border: 1px solid #64748b !important;
-        color: #000000 !important;
-        padding: 6px 10px !important;
-        font-size: 10.5px !important;
-      }
-
-      .sign-grid {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-    }
   </style>
 </head>
 <body>
@@ -887,7 +699,7 @@
 <div id="tica-eval-app">
   <div class="sheet-container">
 
-    <!-- Top Sticky Utility Bar -->
+    <!-- Top Sticky Utility Bar (Word Export Only) -->
     <div class="utility-bar">
       <div class="utility-left">
         <button type="button" class="u-btn u-btn-tab active" id="btnViewA" onclick="switchMode('partA')">
@@ -906,23 +718,20 @@
         <button type="button" class="u-btn u-btn-clear" onclick="openResetModal()">
           Clear Form
         </button>
-        <button type="button" class="u-btn u-btn-word" onclick="exportCurrentWord()">
+        <button type="button" class="u-btn u-btn-word-primary" onclick="exportCurrentWord()">
           <span>📄</span> Export Word (.doc)
-        </button>
-        <button type="button" class="u-btn u-btn-print" onclick="printCurrentView()">
-          <span>🖨️</span> Print / Save as A4 PDF
         </button>
       </div>
     </div>
 
     <!-- ======================================================================
-         VIEW 1: PART A — PARTICIPANT COURSE EVALUATION FORM (DEFAULT)
+         VIEW 1: PART A — PARTICIPANT COURSE EVALUATION FORM (100% ANONYMOUS)
          ====================================================================== -->
     <div id="panelPartA" class="view-panel active">
       <header class="header-banner">
         <div class="header-top-row">
           <span>TICA &times; Faculty of Animal Sciences and Agricultural Technology, Silpakorn University (9–29 Nov 2026)</span>
-          <span class="header-badge">COURSE EVALUATION FORM</span>
+          <span class="header-badge">ANONYMOUS EVALUATION FORM</span>
         </div>
 
         <h1 class="module-main-title">
@@ -936,7 +745,7 @@
         <div class="session-meta-box">
           <div><strong>Training Dates:</strong> 9–29 November 2026</div>
           <div><strong>Host Institution:</strong> Faculty of Animal Sciences and Agricultural Technology, Silpakorn University, Phetchaburi Campus</div>
-          <div><strong>Confidentiality:</strong> Responses are confidential and analyzed in aggregate</div>
+          <div><strong>Confidentiality:</strong> 100% Anonymous — No name, country, or organization collected</div>
         </div>
       </header>
 
@@ -945,8 +754,8 @@
         <div class="flow-step">
           <span class="flow-badge">1</span>
           <div class="flow-text">
-            <strong>SECTION 1: PROFILE</strong>
-            <span>Country &amp; work field (optional)</span>
+            <strong>SECTION 1: FIELD</strong>
+            <span>Anonymous work area (optional)</span>
           </div>
         </div>
         <div class="flow-step">
@@ -974,50 +783,28 @@
 
       <div class="form-body">
 
-        <!-- SECTION 1: PROFILE -->
+        <!-- SECTION 1: ANONYMOUS FIELD ONLY (NO NAME, NO COUNTRY, NO ORGANIZATION) -->
         <section class="sec-block">
           <div class="sec-head">
             <div class="sec-head-left">
               <span class="sec-pill">SECTION 1</span>
-              <h2 class="sec-title">Participant Background (Optional / Anonymous)</h2>
+              <h2 class="sec-title">Primary Area of Work (Anonymous / Optional)</h2>
             </div>
-            <span class="sec-tag">For Group Summary Only</span>
+            <span class="sec-tag">100% Anonymous</span>
           </div>
 
           <div class="sec-inner">
             <div class="tip-callout">
-              <strong>Note to Participants:</strong> Please share your honest assessment of this course. Your responses help Silpakorn University and TICA verify whether the programme met its objectives and improve future training courses.
+              <strong>Note to Participants:</strong> This evaluation is completely anonymous — no name, country, or organization is requested. Please share your honest assessment to help Silpakorn University and TICA improve future training programmes.
             </div>
 
-            <div class="grid-2" style="margin-bottom:14px;">
-              <div class="f-group" style="margin-bottom:0;">
-                <label class="f-label" for="a_country">Country</label>
-                <input type="text" id="a_country" data-field="a_country" placeholder="Home Country (Optional)" />
-              </div>
-              <div class="f-group" style="margin-bottom:0;">
-                <label class="f-label" for="a_name">Participant Name (Optional)</label>
-                <input type="text" id="a_name" data-field="a_name" placeholder="Leave blank if you prefer to stay anonymous" />
-              </div>
-            </div>
-
-            <div class="grid-2">
-              <div class="f-group" style="margin-bottom:0;">
-                <label class="f-label">Organization Type</label>
-                <div class="chk-row">
-                  <label class="chk-chip"><input type="checkbox" data-bchk="org_gov" value="Ministry / Government" /> Ministry / Government</label>
-                  <label class="chk-chip"><input type="checkbox" data-bchk="org_uni" value="University / Research" /> University / Research</label>
-                  <label class="chk-chip"><input type="checkbox" data-bchk="org_ext" value="Extension Office" /> Extension Office</label>
-                  <label class="chk-chip"><input type="checkbox" data-bchk="org_oth" value="Other" /> Other</label>
-                </div>
-              </div>
-              <div class="f-group" style="margin-bottom:0;">
-                <label class="f-label">Primary Area of Work</label>
-                <div class="chk-row">
-                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_crop" value="Crops" /> Crops</label>
-                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_live" value="Livestock" /> Livestock</label>
-                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_fish" value="Fisheries" /> Fisheries</label>
-                  <label class="chk-chip"><input type="checkbox" data-bchk="fld_agri" value="Agribusiness / Policy" /> Agribusiness / Policy</label>
-                </div>
+            <div class="f-group" style="margin-bottom:0;">
+              <label class="f-label">Primary Area of Work (Tick all that apply)</label>
+              <div class="chk-row">
+                <label class="chk-chip"><input type="checkbox" data-bchk="fld_crop" value="Crops" /> Crops</label>
+                <label class="chk-chip"><input type="checkbox" data-bchk="fld_live" value="Livestock" /> Livestock</label>
+                <label class="chk-chip"><input type="checkbox" data-bchk="fld_fish" value="Fisheries" /> Fisheries</label>
+                <label class="chk-chip"><input type="checkbox" data-bchk="fld_agri" value="Agribusiness / Policy" /> Agribusiness / Policy</label>
               </div>
             </div>
           </div>
@@ -1122,7 +909,6 @@
                 4.1 Which aspects of this course did you find most beneficial, and why?
               </label>
               <textarea id="a_q1" data-field="a_q1" placeholder="Please share the lectures, field excursions, or workshop activities that were most valuable to you..."></textarea>
-              <div class="print-mirror" data-mirror="a_q1"></div>
             </div>
 
             <div class="f-group">
@@ -1130,7 +916,6 @@
                 4.2 Which course topics, field visits, or organizational arrangements would benefit from revision or improvement in future training programmes?
               </label>
               <textarea id="a_q2" data-field="a_q2" placeholder="Please suggest any topics, field visits, schedule pacing, or logistics that could be improved..."></textarea>
-              <div class="print-mirror" data-mirror="a_q2"></div>
             </div>
 
             <div class="f-group">
@@ -1138,7 +923,6 @@
                 4.3 What initial practical action do you intend to implement upon returning to your home country, and what potential challenges or barriers do you anticipate?
               </label>
               <textarea id="a_q3" data-field="a_q3" placeholder="Describe the first practical step you plan to apply back home and any resource, technical, or institutional challenges you expect..."></textarea>
-              <div class="print-mirror" data-mirror="a_q3"></div>
             </div>
 
             <div class="f-group">
@@ -1146,10 +930,19 @@
                 4.4 Any additional comments, suggestions, or recommendations for AITC-2026 staff to improve future training programmes?
               </label>
               <textarea id="a_q4" data-field="a_q4" placeholder="Share any additional feedback or messages for the AITC-2026 staff at Silpakorn University and TICA..."></textarea>
-              <div class="print-mirror" data-mirror="a_q4"></div>
             </div>
           </div>
         </section>
+
+        <!-- Bottom Word Export Bar -->
+        <div class="bottom-export-bar">
+          <div style="font-size:13.5px; color:var(--su-green);">
+            <strong>Finished filling out the form?</strong> Click the button to download your completed evaluation as a Word file (.doc) and submit it to the staff.
+          </div>
+          <button type="button" class="u-btn u-btn-word-primary" onclick="exportCurrentWord()">
+            <span>📄</span> Export Word (.doc)
+          </button>
+        </div>
 
       </div><!-- /.form-body -->
     </div><!-- /#panelPartA -->
@@ -1195,19 +988,16 @@
             <div class="f-group">
               <label class="f-label" for="b_overview">1.1 ภาพรวมการจัดการเรียนการสอน การศึกษาดูงาน และกิจกรรมกลุ่ม (Module 1 และ Module 2)</label>
               <textarea id="b_overview" data-field="b_overview" placeholder="บันทึกภาพรวมการดำเนินงาน ความต่อเนื่องจาก Module 1 (SEP) สู่ Module 2 (BCG วิสาหกิจ) และการมีส่วนร่วมของผู้เข้าอบรม..."></textarea>
-              <div class="print-mirror" data-mirror="b_overview"></div>
             </div>
 
             <div class="f-group">
               <label class="f-label" for="b_issues">1.2 ปัญหา อุปสรรค หรือข้อจำกัดหน้างานจริง และแนวทางแก้ไขของคณะทำงาน</label>
               <textarea id="b_issues" data-field="b_issues" placeholder="เช่น ความหลากหลายของพื้นฐานผู้เรียน ข้อจำกัดด้านอินเทอร์เน็ตของบางประเทศ เวลาเดินทาง หรือการปรับตารางเฉพาะหน้า..."></textarea>
-              <div class="print-mirror" data-mirror="b_issues"></div>
             </div>
 
             <div class="f-group">
               <label class="f-label" for="b_highlights">1.3 จุดเด่นของหลักสูตรหรือพื้นที่ดูงานที่ผู้เข้าอบรมให้ความสนใจและนำไปต่อยอดจริงมากที่สุด</label>
               <textarea id="b_highlights" data-field="b_highlights" placeholder="ระบุหัวข้อบรรยายหรือแหล่งดูงานที่ติด Top 3 สูงสุดและถูกหยิบไปเขียนในข้อเสนอโครงการมากที่สุด..."></textarea>
-              <div class="print-mirror" data-mirror="b_highlights"></div>
             </div>
           </div>
         </section>
@@ -1262,47 +1052,23 @@
                 <tbody>
                   <tr>
                     <td><strong>3.1 เนื้อหาวิชาการและวิทยากร</strong></td>
-                    <td>
-                      <textarea id="b_fb_acad" data-field="b_fb_acad" placeholder="สรุปความเห็นผู้เข้าอบรมด้านเนื้อหาและวิทยากร..."></textarea>
-                      <div class="print-mirror" data-mirror="b_fb_acad"></div>
-                    </td>
-                    <td>
-                      <textarea id="b_imp_acad" data-field="b_imp_acad" placeholder="แนวทางปรับปรุงด้านเนื้อหาและวิทยากร..."></textarea>
-                      <div class="print-mirror" data-mirror="b_imp_acad"></div>
-                    </td>
+                    <td><textarea id="b_fb_acad" data-field="b_fb_acad" placeholder="สรุปความเห็นผู้เข้าอบรมด้านเนื้อหาและวิทยากร..."></textarea></td>
+                    <td><textarea id="b_imp_acad" data-field="b_imp_acad" placeholder="แนวทางปรับปรุงด้านเนื้อหาและวิทยากร..."></textarea></td>
                   </tr>
                   <tr>
                     <td><strong>3.2 การศึกษาดูงานและภาคปฏิบัติ</strong></td>
-                    <td>
-                      <textarea id="b_fb_exc" data-field="b_fb_exc" placeholder="สรุปความเห็นผู้เข้าอบรมด้านแหล่งดูงานและ Workshop..."></textarea>
-                      <div class="print-mirror" data-mirror="b_fb_exc"></div>
-                    </td>
-                    <td>
-                      <textarea id="b_imp_exc" data-field="b_imp_exc" placeholder="แนวทางปรับปรุงด้านการดูงานและภาคปฏิบัติ..."></textarea>
-                      <div class="print-mirror" data-mirror="b_imp_exc"></div>
-                    </td>
+                    <td><textarea id="b_fb_exc" data-field="b_fb_exc" placeholder="สรุปความเห็นผู้เข้าอบรมด้านแหล่งดูงานและ Workshop..."></textarea></td>
+                    <td><textarea id="b_imp_exc" data-field="b_imp_exc" placeholder="แนวทางปรับปรุงด้านการดูงานและภาคปฏิบัติ..."></textarea></td>
                   </tr>
                   <tr>
                     <td><strong>3.3 การนำไปใช้จริงในประเทศผู้เข้าอบรม</strong></td>
-                    <td>
-                      <textarea id="b_fb_app" data-field="b_fb_app" placeholder="สรุปความตั้งใจและข้อจำกัดที่ผู้เข้าอบรมสะท้อน..."></textarea>
-                      <div class="print-mirror" data-mirror="b_fb_app"></div>
-                    </td>
-                    <td>
-                      <textarea id="b_imp_app" data-field="b_imp_app" placeholder="แนวทางสนับสนุนหรือติดตามผลหลังจบการอบรม..."></textarea>
-                      <div class="print-mirror" data-mirror="b_imp_app"></div>
-                    </td>
+                    <td><textarea id="b_fb_app" data-field="b_fb_app" placeholder="สรุปความตั้งใจและข้อจำกัดที่ผู้เข้าอบรมสะท้อน..."></textarea></td>
+                    <td><textarea id="b_imp_app" data-field="b_imp_app" placeholder="แนวทางสนับสนุนหรือติดตามผลหลังจบการอบรม..."></textarea></td>
                   </tr>
                   <tr>
                     <td><strong>3.4 การบริหารจัดการ (สถานที่ อาหาร ที่พัก การเดินทาง)</strong></td>
-                    <td>
-                      <textarea id="b_fb_log" data-field="b_fb_log" placeholder="สรุปความเห็นเรื่องสถานที่ อาหารฮาลาล ที่พัก รถรับส่ง..."></textarea>
-                      <div class="print-mirror" data-mirror="b_fb_log"></div>
-                    </td>
-                    <td>
-                      <textarea id="b_imp_log" data-field="b_imp_log" placeholder="แนวทางปรับปรุงด้านการอำนวยความสะดวก..."></textarea>
-                      <div class="print-mirror" data-mirror="b_imp_log"></div>
-                    </td>
+                    <td><textarea id="b_fb_log" data-field="b_fb_log" placeholder="สรุปความเห็นเรื่องสถานที่ อาหารฮาลาล ที่พัก รถรับส่ง..."></textarea></td>
+                    <td><textarea id="b_imp_log" data-field="b_imp_log" placeholder="แนวทางปรับปรุงด้านการอำนวยความสะดวก..."></textarea></td>
                   </tr>
                 </tbody>
               </table>
@@ -1337,6 +1103,16 @@
           </div>
         </section>
 
+        <!-- Bottom Word Export Bar (Part B) -->
+        <div class="bottom-export-bar">
+          <div style="font-size:13.5px; color:var(--su-green);">
+            <strong>กรอกข้อมูลสรุปครบแล้ว?</strong> กดปุ่มเพื่อส่งออกรายงานบันทึกข้อสะท้อนผลเป็นไฟล์ Word (.doc) สำหรับปรับแต่งและเสนอ TICA
+          </div>
+          <button type="button" class="u-btn u-btn-word-primary" onclick="exportCurrentWord()">
+            <span>📄</span> Export Word (.doc)
+          </button>
+        </div>
+
       </div><!-- /.form-body -->
     </div><!-- /#panelPartB -->
 
@@ -1359,7 +1135,7 @@
 
 <script>
   (function () {
-    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v2';
+    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v3';
     var MAX_TOP3 = 3;
     var currentMode = 'partA';
     var totalLikert = 0;
@@ -1532,10 +1308,7 @@
           var tr = document.createElement('tr');
           tr.innerHTML =
             '<td>' + txt + '</td>' +
-            '<td style="text-align:center;">' +
-              '<div class="rate-wrap">' + btns + '</div>' +
-              '<span class="print-rate-txt" id="pr_' + qid + '">____ / 5</span>' +
-            '</td>';
+            '<td style="text-align:center;"><div class="rate-wrap">' + btns + '</div></td>';
           lb.appendChild(tr);
         });
       });
@@ -1563,18 +1336,9 @@
           tr.id = 'row_' + sid;
           tr.innerHTML =
             '<td>' + txt + '</td>' +
-            '<td style="text-align:center;">' +
-              '<div class="rate-wrap">' + qBtns + '</div>' +
-              '<span class="print-rate-txt" id="psq_' + sid + '">____ / 5</span>' +
-            '</td>' +
-            '<td style="text-align:center;">' +
-              '<div class="util-wrap">' + uBtns + '</div>' +
-              '<span class="print-rate-txt" id="psu_' + sid + '">[ ]H [ ]M [ ]L</span>' +
-            '</td>' +
-            '<td style="text-align:center;">' +
-              '<input type="checkbox" class="top3-chk" data-stop="' + sid + '" onchange="toggleTop(\'' + sid + '\', this)" aria-label="Select as Top 3" />' +
-              '<span class="print-rate-txt" id="pstop_' + sid + '">&#9744;</span>' +
-            '</td>';
+            '<td style="text-align:center;"><div class="rate-wrap">' + qBtns + '</div></td>' +
+            '<td style="text-align:center;"><div class="util-wrap">' + uBtns + '</div></td>' +
+            '<td style="text-align:center;"><input type="checkbox" class="top3-chk" data-stop="' + sid + '" onchange="toggleTop(\'' + sid + '\', this)" aria-label="Select as Top 3" /></td>';
           sb.appendChild(tr);
         });
       });
@@ -1591,37 +1355,16 @@
               '<option value="บรรลุบางส่วน">บรรลุบางส่วน</option>' +
               '<option value="ควรปรับปรุงเพิ่มเติม">ควรปรับปรุงเพิ่มเติม</option>' +
             '</select>' +
-            '<div class="print-mirror" data-mirror="' + obj.id + '_st"></div>' +
           '</td>' +
-          '<td>' +
-            '<textarea id="' + obj.id + '_ev" data-field="' + obj.id + '_ev" placeholder="' + obj.placeholder + '"></textarea>' +
-            '<div class="print-mirror" data-mirror="' + obj.id + '_ev"></div>' +
-          '</td>' +
-          '<td>' +
-            '<textarea id="' + obj.id + '_nt" data-field="' + obj.id + '_nt" placeholder="ข้อสังเกตเพิ่มเติม..."></textarea>' +
-            '<div class="print-mirror" data-mirror="' + obj.id + '_nt"></div>' +
-          '</td>';
+          '<td><textarea id="' + obj.id + '_ev" data-field="' + obj.id + '_ev" placeholder="' + obj.placeholder + '"></textarea></td>' +
+          '<td><textarea id="' + obj.id + '_nt" data-field="' + obj.id + '_nt" placeholder="ข้อสังเกตเพิ่มเติม..."></textarea></td>';
         ob.appendChild(tr);
       });
     }
 
-    function syncTextarea(ta) {
+    function autoGrow(ta) {
       ta.style.height = 'auto';
       ta.style.height = Math.max(74, ta.scrollHeight) + 'px';
-      var key = ta.getAttribute('data-field');
-      if (key) {
-        var mirror = document.querySelector('[data-mirror="' + key + '"]');
-        if (mirror) mirror.textContent = ta.value.trim() ? ta.value : '(Not specified)';
-      }
-    }
-
-    function syncAllMirrors() {
-      document.querySelectorAll('#tica-eval-app textarea').forEach(syncTextarea);
-      OBJECTIVES.forEach(function (obj) {
-        var sel = document.getElementById(obj.id + '_st');
-        var m = document.querySelector('[data-mirror="' + obj.id + '_st"]');
-        if (sel && m) m.textContent = sel.value || '[ ] บรรลุ  [ ] บางส่วน  [ ] ปรับปรุง';
-      });
     }
 
     function updateProgressUI() {
@@ -1640,7 +1383,6 @@
 
     function updateTop3UI() {
       var selectedKeys = getSelectedTopKeys();
-      // Defensively enforce max 3
       if (selectedKeys.length > MAX_TOP3) {
         selectedKeys.slice(MAX_TOP3).forEach(function (k) {
           state.sessTop[k] = false;
@@ -1672,9 +1414,6 @@
 
         var row = document.getElementById('row_' + sid);
         if (row) row.classList.toggle('top3-selected', checked);
-
-        var pstop = document.getElementById('pstop_' + sid);
-        if (pstop) pstop.innerHTML = checked ? '&#9745;' : '&#9744;';
       });
 
       var sumBox = document.getElementById('top3SummaryBox');
@@ -1696,33 +1435,23 @@
         var val = parseInt(btn.getAttribute('data-val'), 10);
         btn.classList.toggle('active', state.likert[qid] === val);
       });
-      for (var i = 1; i <= totalLikert; i++) {
-        var pr = document.getElementById('pr_q' + i);
-        if (pr) pr.textContent = state.likert['q' + i] ? (state.likert['q' + i] + ' / 5') : '____ / 5';
-      }
 
       document.querySelectorAll('[data-sq]').forEach(function (btn) {
         var sid = btn.getAttribute('data-sq');
         var val = parseInt(btn.getAttribute('data-val'), 10);
         btn.classList.toggle('active', state.sessQ[sid] === val);
       });
+
       document.querySelectorAll('[data-su]').forEach(function (btn) {
         var sid = btn.getAttribute('data-su');
         var val = btn.getAttribute('data-val');
         btn.classList.toggle('active', state.sessU[sid] === val);
       });
 
-      for (var j = 1; j <= totalSessions; j++) {
-        var sid = 's' + j;
-        var psq = document.getElementById('psq_' + sid);
-        var psu = document.getElementById('psu_' + sid);
-        if (psq) psq.textContent = state.sessQ[sid] ? (state.sessQ[sid] + ' / 5') : '____ / 5';
-        if (psu) psu.textContent = state.sessU[sid] ? state.sessU[sid] : '[ ]H [ ]M [ ]L';
-      }
-
       document.querySelectorAll('[data-field]').forEach(function (el) {
         var k = el.getAttribute('data-field');
         el.value = state.fields[k] || '';
+        if (el.tagName.toLowerCase() === 'textarea') autoGrow(el);
       });
 
       document.querySelectorAll('[data-bchk]').forEach(function (chk) {
@@ -1739,7 +1468,6 @@
 
       updateProgressUI();
       updateTop3UI();
-      syncAllMirrors();
     }
 
     function saveState() {
@@ -1776,7 +1504,6 @@
       document.getElementById('panelPartB').classList.toggle('active', mode === 'partB');
       document.getElementById('btnViewA').classList.toggle('active', mode === 'partA');
       document.getElementById('btnViewB').classList.toggle('active', mode === 'partB');
-      syncAllMirrors();
     };
 
     window.pickLikert = function (qid, val) {
@@ -1813,7 +1540,6 @@
 
     window.pickObjStatus = function (oid, val) {
       state.objStatus[oid] = val;
-      syncAllMirrors();
       saveState();
     };
 
@@ -1831,20 +1557,15 @@
       document.getElementById('saveIndicatorText').textContent = 'Cleared';
     };
 
-    window.printCurrentView = function () {
-      syncAllMirrors();
-      window.print();
-    };
-
-    // Word Export Engine (.doc)
+    // Word Export Engine (.doc) — 100% Anonymous Part A
     function buildPartAWord() {
-      var country = state.fields.a_country ? escapeHtml(state.fields.a_country) : '........................................................';
-      var name = state.fields.a_name ? escapeHtml(state.fields.a_name) : '........................................................';
-
       function bm(k) { return state.bchks[k] ? '&#9745;' : '&#9744;'; }
 
-      var orgLine = bm('org_gov') + ' Ministry/Govt &nbsp; ' + bm('org_uni') + ' University/Research &nbsp; ' + bm('org_ext') + ' Extension &nbsp; ' + bm('org_oth') + ' Other';
-      var fldLine = bm('fld_crop') + ' Crops &nbsp; ' + bm('fld_live') + ' Livestock &nbsp; ' + bm('fld_fish') + ' Fisheries &nbsp; ' + bm('fld_agri') + ' Agribusiness/Policy';
+      var fldLine =
+        bm('fld_crop') + ' Crops &nbsp;&nbsp; ' +
+        bm('fld_live') + ' Livestock &nbsp;&nbsp; ' +
+        bm('fld_fish') + ' Fisheries &nbsp;&nbsp; ' +
+        bm('fld_agri') + ' Agribusiness / Policy';
 
       var lRows = '';
       var qn = 0;
@@ -1900,14 +1621,13 @@
         '<table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse; background:#142d4c; color:#ffffff; margin-bottom:8px;">' +
           '<tr><td align="center" style="border:1px solid #142d4c;">' +
             '<div style="font-size:12pt; font-weight:bold; color:#fde68a;">THAILAND INTERNATIONAL COOPERATION AGENCY (TICA) &amp; SILPAKORN UNIVERSITY</div>' +
-            '<div style="font-size:16.5pt; font-weight:bold; color:#ffffff;">PART A: COURSE EVALUATION &amp; PARTICIPANT SATISFACTION FORM</div>' +
+            '<div style="font-size:16.5pt; font-weight:bold; color:#ffffff;">PART A: COURSE EVALUATION &amp; PARTICIPANT SATISFACTION FORM (ANONYMOUS)</div>' +
             '<div style="font-size:12pt; color:#e2e8f0;">AITC 2026: BCG Model and Food Security Based on Sufficiency Economy Philosophy (SEP): Small to Large Enterprise (9–29 Nov 2026)</div>' +
           '</td></tr>' +
         '</table>' +
-        '<div class="sec-hdr" style="background:#14532d;">SECTION 1: PARTICIPANT BACKGROUND (Optional)</div>' +
+        '<div class="sec-hdr" style="background:#14532d;">SECTION 1: PRIMARY AREA OF WORK (Anonymous / Optional)</div>' +
         '<table class="w-tbl" style="margin-bottom:8px;">' +
-          '<tr><td width="50%"><b>Country:</b> ' + country + '</td><td width="50%"><b>Name (Optional):</b> ' + name + '</td></tr>' +
-          '<tr><td><b>Organization:</b> ' + orgLine + '</td><td><b>Primary Field:</b> ' + fldLine + '</td></tr>' +
+          '<tr><td><b>Primary Field:</b> &nbsp; ' + fldLine + '</td></tr>' +
         '</table>' +
         '<div class="sec-hdr" style="background:#142d4c;">SECTION 2: COURSE QUALITY, LEARNING &amp; LOGISTICS (5 = Highest, 1 = Lowest)</div>' +
         '<table class="w-tbl" style="margin-bottom:10px;">' +
@@ -2017,7 +1737,7 @@
     document.querySelectorAll('#tica-eval-app [data-field]').forEach(function (el) {
       el.addEventListener('input', function () {
         state.fields[el.getAttribute('data-field')] = el.value;
-        if (el.tagName.toLowerCase() === 'textarea') syncTextarea(el);
+        if (el.tagName.toLowerCase() === 'textarea') autoGrow(el);
         saveState();
       });
     });
@@ -2031,7 +1751,6 @@
       });
     });
 
-    window.addEventListener('beforeprint', syncAllMirrors);
     loadState();
   })();
 </script>
