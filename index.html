@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Course Evaluation &amp; Satisfaction Form | AITC 2026 — TICA x Silpakorn University</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --tica-navy: #142d4c;
@@ -36,7 +32,7 @@
       padding: 0;
       background-color: var(--bg-page);
       color: var(--ink-main);
-      font-family: 'Inter', 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Sarabun", "TH Sarabun New", Tahoma, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       line-height: 1.52;
       font-size: 14.5px;
@@ -56,7 +52,7 @@
       overflow: hidden;
     }
 
-    /* Top Utility Bar (Exact Module 1-2 Style) */
+    /* Top Sticky Utility Bar */
     .utility-bar {
       background: #0f172a;
       color: #f8fafc;
@@ -158,7 +154,7 @@
       transform: translateY(-1px);
     }
 
-    /* Official Header Banner (Exact Module 1-2 Style) */
+    /* Official Header Banner */
     .header-banner {
       background: linear-gradient(135deg, var(--tica-navy) 0%, #0f2942 58%, var(--su-green) 100%);
       color: #ffffff;
@@ -198,7 +194,7 @@
     }
 
     .module-main-title {
-      font-family: 'Merriweather', 'Sarabun', Georgia, serif;
+      font-family: Georgia, "Times New Roman", "Sarabun", serif;
       font-size: 20px;
       font-weight: 700;
       margin: 0 0 8px 0;
@@ -366,7 +362,7 @@
       line-height: 1.5;
     }
 
-    /* Grids & Form Controls */
+    /* Grids & Inputs */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -501,6 +497,79 @@
       background: #f8fafc;
     }
 
+    /* Highlighted Top 3 Row */
+    .eval-table tbody tr.top3-selected td {
+      background: #fffbeb !important;
+    }
+
+    .top3-chk {
+      width: 17px;
+      height: 17px;
+      accent-color: #b45309;
+      cursor: pointer;
+    }
+    .top3-chk:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Top 3 Live Counter Strip */
+    .top3-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .top3-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .top3-badge.complete {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .top3-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .top3-summary-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+    .top3-summary-box ul {
+      margin: 5px 0 0 0;
+      padding-left: 18px;
+    }
+    .top3-summary-box li {
+      margin-bottom: 2px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
     /* Rating Buttons */
     .rate-wrap {
       display: inline-flex;
@@ -552,7 +621,7 @@
       border-color: var(--su-green-mid);
     }
 
-    /* Completion Progress Meter (Matches Module 1-2) */
+    /* Progress Meter */
     .readiness-bar-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -681,6 +750,7 @@
       .utility-bar,
       .flow-ribbon,
       .readiness-bar-wrap,
+      .top3-bar,
       .modal-backdrop,
       .f-sub {
         display: none !important;
@@ -770,7 +840,8 @@
       }
 
       .rate-wrap,
-      .util-wrap {
+      .util-wrap,
+      .top3-chk {
         display: none !important;
       }
 
@@ -788,9 +859,20 @@
         padding: 4px 6px !important;
         font-size: 11px !important;
       }
+      input::placeholder {
+        color: transparent !important;
+      }
 
       .print-mirror {
         display: block !important;
+      }
+
+      .top3-summary-box {
+        background: #f8fafc !important;
+        border: 1px solid #64748b !important;
+        color: #000000 !important;
+        padding: 6px 10px !important;
+        font-size: 10.5px !important;
       }
 
       .sign-grid {
@@ -805,7 +887,7 @@
 <div id="tica-eval-app">
   <div class="sheet-container">
 
-    <!-- Top Sticky Utility Bar (Module 1-2 Signature Style) -->
+    <!-- Top Sticky Utility Bar -->
     <div class="utility-bar">
       <div class="utility-left">
         <button type="button" class="u-btn u-btn-tab active" id="btnViewA" onclick="switchMode('partA')">
@@ -977,19 +1059,29 @@
           </div>
         </section>
 
-        <!-- SECTION 3: SESSION-BY-SESSION UTILITY -->
+        <!-- SECTION 3: SESSION-BY-SESSION UTILITY & LOCKED TOP 3 -->
         <section class="sec-block">
           <div class="sec-head">
             <div class="sec-head-left">
               <span class="sec-pill pill-gold">SECTION 3</span>
               <h2 class="sec-title">Session-by-Session Quality &amp; Usefulness Back Home</h2>
             </div>
-            <span class="sec-tag">Quality (1–5) &bull; Utility (H/M/L) &bull; Top 3</span>
+            <span class="sec-tag">Quality (1–5) &bull; Utility (H/M/L) &bull; Pick Up to 3</span>
           </div>
 
           <div class="sec-inner">
             <div class="tip-callout">
-              <strong>Instruction:</strong> For each lecture and field excursion, rate the <strong>Quality</strong> (1–5), select how useful it is for your home country (<strong>H</strong> = High, <strong>M</strong> = Medium, <strong>L</strong> = Low), and tick your <strong>Top 3</strong> most valuable activities overall.
+              <strong>Instruction:</strong> For each lecture and field excursion, rate the <strong>Quality</strong> (1–5) and its usefulness for your home country (<strong>H</strong> = High, <strong>M</strong> = Medium, <strong>L</strong> = Low). Then tick <strong>up to 3</strong> sessions in the <strong>Top 3</strong> column that gave you the most value overall.
+            </div>
+
+            <!-- Live Top 3 Counter & Lock Indicator -->
+            <div class="top3-bar">
+              <div>
+                <span class="top3-badge" id="top3Badge">Top 3 Selected: 0 / 3</span>
+              </div>
+              <div class="top3-hint" id="top3Hint">
+                Select up to 3 most valuable lectures or excursions below.
+              </div>
             </div>
 
             <div class="table-scroll">
@@ -1005,10 +1097,16 @@
                 <tbody id="sessionBody"></tbody>
               </table>
             </div>
+
+            <!-- Selected Top 3 Summary Box -->
+            <div class="top3-summary-box" id="top3SummaryBox" style="display:none;">
+              <strong>Your Selected Top 3 Most Valuable Sessions:</strong>
+              <ul id="top3SummaryList"></ul>
+            </div>
           </div>
         </section>
 
-        <!-- SECTION 4: COMMENTS & SUGGESTIONS (EXACT REVISED TEXT FROM EDIT.PPTX) -->
+        <!-- SECTION 4: COMMENTS & SUGGESTIONS -->
         <section class="sec-block">
           <div class="sec-head">
             <div class="sec-head-left">
@@ -1108,7 +1206,7 @@
 
             <div class="f-group">
               <label class="f-label" for="b_highlights">1.3 จุดเด่นของหลักสูตรหรือพื้นที่ดูงานที่ผู้เข้าอบรมให้ความสนใจและนำไปต่อยอดจริงมากที่สุด</label>
-              <textarea id="b_highlights" data-field="b_highlights" placeholder="ระบุหัวข้อบรรยายหรือแหล่งดูงานที่เห็นผลชัดและถูกหยิบไปเขียนในข้อเสนอโครงการมากที่สุด..."></textarea>
+              <textarea id="b_highlights" data-field="b_highlights" placeholder="ระบุหัวข้อบรรยายหรือแหล่งดูงานที่ติด Top 3 สูงสุดและถูกหยิบไปเขียนในข้อเสนอโครงการมากที่สุด..."></textarea>
               <div class="print-mirror" data-mirror="b_highlights"></div>
             </div>
           </div>
@@ -1261,8 +1359,12 @@
 
 <script>
   (function () {
-    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v1';
+    var STORAGE_KEY = 'tica_su_2026_eval_form_github_v2';
+    var MAX_TOP3 = 3;
     var currentMode = 'partA';
+    var totalLikert = 0;
+    var totalSessions = 0;
+    var sessionLabels = {};
 
     var LIKERT_DATA = [
       {
@@ -1403,9 +1505,18 @@
       return escapeHtml(str).replace(/\r?\n/g, '<br>');
     }
 
+    function getSelectedTopKeys() {
+      var list = [];
+      for (var i = 1; i <= totalSessions; i++) {
+        var sid = 's' + i;
+        if (state.sessTop[sid]) list.push(sid);
+      }
+      return list;
+    }
+
     function buildDynamicTables() {
       var lb = document.getElementById('likertBody');
-      var qCount = 0;
+      totalLikert = 0;
       LIKERT_DATA.forEach(function (g) {
         var trCat = document.createElement('tr');
         trCat.className = 'cat-row';
@@ -1413,8 +1524,8 @@
         lb.appendChild(trCat);
 
         g.items.forEach(function (txt) {
-          qCount++;
-          var qid = 'q' + qCount;
+          totalLikert++;
+          var qid = 'q' + totalLikert;
           var btns = [5, 4, 3, 2, 1].map(function (n) {
             return '<button type="button" class="rate-btn" data-qid="' + qid + '" data-val="' + n + '" onclick="pickLikert(\'' + qid + '\',' + n + ')">' + n + '</button>';
           }).join('');
@@ -1430,7 +1541,7 @@
       });
 
       var sb = document.getElementById('sessionBody');
-      var sCount = 0;
+      totalSessions = 0;
       SESSION_DATA.forEach(function (g) {
         var trCat = document.createElement('tr');
         trCat.className = 'cat-row';
@@ -1438,8 +1549,10 @@
         sb.appendChild(trCat);
 
         g.items.forEach(function (txt) {
-          sCount++;
-          var sid = 's' + sCount;
+          totalSessions++;
+          var sid = 's' + totalSessions;
+          sessionLabels[sid] = txt;
+
           var qBtns = [5, 4, 3, 2, 1].map(function (n) {
             return '<button type="button" class="rate-btn" style="width:26px;height:25px;font-size:11.5px;" data-sq="' + sid + '" data-val="' + n + '" onclick="pickSessQ(\'' + sid + '\',' + n + ')">' + n + '</button>';
           }).join('');
@@ -1447,6 +1560,7 @@
             return '<button type="button" class="util-btn" data-su="' + sid + '" data-val="' + u + '" onclick="pickSessU(\'' + sid + '\',\'' + u + '\')">' + u + '</button>';
           }).join(' ');
           var tr = document.createElement('tr');
+          tr.id = 'row_' + sid;
           tr.innerHTML =
             '<td>' + txt + '</td>' +
             '<td style="text-align:center;">' +
@@ -1458,7 +1572,8 @@
               '<span class="print-rate-txt" id="psu_' + sid + '">[ ]H [ ]M [ ]L</span>' +
             '</td>' +
             '<td style="text-align:center;">' +
-              '<input type="checkbox" data-stop="' + sid + '" onchange="toggleTop(\'' + sid + '\', this.checked)" style="width:16px;height:16px;accent-color:#166534;cursor:pointer;" />' +
+              '<input type="checkbox" class="top3-chk" data-stop="' + sid + '" onchange="toggleTop(\'' + sid + '\', this)" aria-label="Select as Top 3" />' +
+              '<span class="print-rate-txt" id="pstop_' + sid + '">&#9744;</span>' +
             '</td>';
           sb.appendChild(tr);
         });
@@ -1512,14 +1627,66 @@
     function updateProgressUI() {
       var ratedKeys = Object.keys(state.likert).filter(function (k) { return state.likert[k] > 0; });
       var count = ratedKeys.length;
-      var pct = Math.round((count / 16) * 100);
+      var pct = totalLikert ? Math.round((count / totalLikert) * 100) : 0;
       document.getElementById('likertMeterFill').style.width = pct + '%';
-      document.getElementById('likertProgressLabel').textContent = count + ' / 16 Rated';
+      document.getElementById('likertProgressLabel').textContent = count + ' / ' + totalLikert + ' Rated';
       if (count === 0) {
         document.getElementById('likertAvgLabel').textContent = 'Average: —';
       } else {
         var sum = ratedKeys.reduce(function (a, k) { return a + state.likert[k]; }, 0);
         document.getElementById('likertAvgLabel').textContent = 'Average: ' + (sum / count).toFixed(2) + ' / 5.00';
+      }
+    }
+
+    function updateTop3UI() {
+      var selectedKeys = getSelectedTopKeys();
+      // Defensively enforce max 3
+      if (selectedKeys.length > MAX_TOP3) {
+        selectedKeys.slice(MAX_TOP3).forEach(function (k) {
+          state.sessTop[k] = false;
+        });
+        selectedKeys = selectedKeys.slice(0, MAX_TOP3);
+      }
+
+      var count = selectedKeys.length;
+      var isFull = count >= MAX_TOP3;
+
+      var badge = document.getElementById('top3Badge');
+      var hint = document.getElementById('top3Hint');
+      badge.textContent = 'Top 3 Selected: ' + count + ' / ' + MAX_TOP3;
+      badge.classList.toggle('complete', isFull);
+
+      if (count === 0) {
+        hint.textContent = 'Select up to 3 most valuable lectures or excursions below.';
+      } else if (!isFull) {
+        hint.textContent = 'You can select ' + (MAX_TOP3 - count) + ' more session' + ((MAX_TOP3 - count) > 1 ? 's' : '') + '.';
+      } else {
+        hint.textContent = 'Maximum 3 selected. Uncheck any selected item if you wish to change your choice.';
+      }
+
+      document.querySelectorAll('[data-stop]').forEach(function (chk) {
+        var sid = chk.getAttribute('data-stop');
+        var checked = !!state.sessTop[sid];
+        chk.checked = checked;
+        chk.disabled = (!checked && isFull);
+
+        var row = document.getElementById('row_' + sid);
+        if (row) row.classList.toggle('top3-selected', checked);
+
+        var pstop = document.getElementById('pstop_' + sid);
+        if (pstop) pstop.innerHTML = checked ? '&#9745;' : '&#9744;';
+      });
+
+      var sumBox = document.getElementById('top3SummaryBox');
+      var sumList = document.getElementById('top3SummaryList');
+      if (count > 0) {
+        sumBox.style.display = 'block';
+        sumList.innerHTML = selectedKeys.map(function (sid) {
+          return '<li>' + escapeHtml(sessionLabels[sid] || sid) + '</li>';
+        }).join('');
+      } else {
+        sumBox.style.display = 'none';
+        sumList.innerHTML = '';
       }
     }
 
@@ -1529,7 +1696,7 @@
         var val = parseInt(btn.getAttribute('data-val'), 10);
         btn.classList.toggle('active', state.likert[qid] === val);
       });
-      for (var i = 1; i <= 16; i++) {
+      for (var i = 1; i <= totalLikert; i++) {
         var pr = document.getElementById('pr_q' + i);
         if (pr) pr.textContent = state.likert['q' + i] ? (state.likert['q' + i] + ' / 5') : '____ / 5';
       }
@@ -1544,12 +1711,8 @@
         var val = btn.getAttribute('data-val');
         btn.classList.toggle('active', state.sessU[sid] === val);
       });
-      document.querySelectorAll('[data-stop]').forEach(function (chk) {
-        var sid = chk.getAttribute('data-stop');
-        chk.checked = !!state.sessTop[sid];
-      });
 
-      for (var j = 1; j <= 22; j++) {
+      for (var j = 1; j <= totalSessions; j++) {
         var sid = 's' + j;
         var psq = document.getElementById('psq_' + sid);
         var psu = document.getElementById('psu_' + sid);
@@ -1575,6 +1738,7 @@
       });
 
       updateProgressUI();
+      updateTop3UI();
       syncAllMirrors();
     }
 
@@ -1633,8 +1797,17 @@
       saveState();
     };
 
-    window.toggleTop = function (sid, checked) {
-      state.sessTop[sid] = checked;
+    window.toggleTop = function (sid, chkEl) {
+      if (chkEl.checked) {
+        if (getSelectedTopKeys().length >= MAX_TOP3) {
+          chkEl.checked = false;
+          return;
+        }
+        state.sessTop[sid] = true;
+      } else {
+        state.sessTop[sid] = false;
+      }
+      updateTop3UI();
       saveState();
     };
 
@@ -1663,7 +1836,7 @@
       window.print();
     };
 
-    // Word Export Engine (.doc) for Active View (Part A or Part B)
+    // Word Export Engine (.doc)
     function buildPartAWord() {
       var country = state.fields.a_country ? escapeHtml(state.fields.a_country) : '........................................................';
       var name = state.fields.a_name ? escapeHtml(state.fields.a_name) : '........................................................';
@@ -1695,14 +1868,27 @@
         g.items.forEach(function (txt, idx) {
           sn++;
           var sid = 's' + sn;
-          var bg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+          var isTop = !!state.sessTop[sid];
+          var bg = isTop ? '#fffbeb' : (idx % 2 === 1 ? '#f8fafc' : '#ffffff');
           var qv = state.sessQ[sid] ? ('<b>' + state.sessQ[sid] + ' / 5</b>') : '____ / 5';
           var uv = state.sessU[sid] || '';
           var uStr = (uv === 'H' ? '<b>&#9745;H</b>' : '&#9744;H') + ' ' + (uv === 'M' ? '<b>&#9745;M</b>' : '&#9744;M') + ' ' + (uv === 'L' ? '<b>&#9745;L</b>' : '&#9744;L');
-          var tv = state.sessTop[sid] ? '<b>&#9745;</b>' : '&#9744;';
+          var tv = isTop ? '<b>&#9745;</b>' : '&#9744;';
           sRows += '<tr style="page-break-inside:avoid;"><td style="background:' + bg + '; width:60%;">' + txt + '</td><td align="center" style="background:' + bg + '; width:13%;">' + qv + '</td><td align="center" style="background:' + bg + '; width:19%;">' + uStr + '</td><td align="center" style="background:' + bg + '; width:8%;">' + tv + '</td></tr>';
         });
       });
+
+      var topKeys = getSelectedTopKeys();
+      var topSummaryHtml = '';
+      if (topKeys.length > 0) {
+        topSummaryHtml =
+          '<table class="w-tbl" style="margin-bottom:10px;">' +
+            '<tr><td style="background:#fffbeb; border:1px solid #d97706;">' +
+              '<b>Selected Top 3 Most Valuable Sessions (' + topKeys.length + ' / 3):</b><br>' +
+              topKeys.map(function (sid, i) { return (i + 1) + '. ' + escapeHtml(sessionLabels[sid] || sid); }).join('<br>') +
+            '</td></tr>' +
+          '</table>';
+      }
 
       var blank = '<br>.............................................................................................................................................................<br>.............................................................................................................................................................';
       var q1 = state.fields.a_q1 ? nl2br(state.fields.a_q1) : blank;
@@ -1729,11 +1915,12 @@
           '<tbody>' + lRows + '</tbody>' +
         '</table>' +
         '<br clear="all" style="page-break-before:always" />' +
-        '<div class="sec-hdr" style="background:#142d4c;">SECTION 3: SESSION-BY-SESSION QUALITY &amp; USEFULNESS BACK HOME</div>' +
-        '<table class="w-tbl" style="margin-bottom:10px;">' +
+        '<div class="sec-hdr" style="background:#142d4c;">SECTION 3: SESSION-BY-SESSION QUALITY &amp; USEFULNESS BACK HOME (Tick up to 3 in Top 3)</div>' +
+        '<table class="w-tbl" style="margin-bottom:8px;">' +
           '<thead><tr style="background:#f1f5f9;"><th width="60%" align="left">Training Activity</th><th width="13%" align="center">Quality (1–5)</th><th width="19%" align="center">Usefulness (H/M/L)</th><th width="8%" align="center">Top 3</th></tr></thead>' +
           '<tbody>' + sRows + '</tbody>' +
         '</table>' +
+        topSummaryHtml +
         '<div class="sec-hdr" style="background:#14532d;">SECTION 4: COMMENTS &amp; SUGGESTIONS (Open-Ended)</div>' +
         '<table class="w-tbl">' +
           '<tr style="page-break-inside:avoid;"><td><b>4.1 Which aspects of this course did you find most beneficial, and why?</b><br>' + q1 + '</td></tr>' +
